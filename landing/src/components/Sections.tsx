@@ -8,7 +8,7 @@ const BOX = "w-full mx-auto max-w-[1180px] xl:max-w-[1320px] min-[1680px]:max-w-
 // Every step must be true of the shipped app. No counts, ratings or delivery-time promises.
 const STEPS = [
   { icon: "search", title: "Find a cook", body: "Browse cooks near you and see who is behind every meal before you order." },
-  { icon: "bag", title: "Order what you like", body: "Pick a meal or a weekly plan and pay in the app." },
+  { icon: "bag", title: "Order what you like", body: "When ordering opens near you, pick a meal or a weekly plan and pay in the app." },
   { icon: "pin", title: "Pick up or get it delivered", body: "Pickup or delivery, depending on the cook." },
 ] as const;
 
