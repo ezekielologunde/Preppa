@@ -17,6 +17,12 @@ export function middleware(req: NextRequest) {
   return NextResponse.next();
 }
 
+/** Never rewrite: /api/* (the support and safety forms post here from the help host),
+ * Next internals, and root metadata files (app icon, favicon, robots, sitemap, manifest,
+ * Open Graph images). /media/* is still rewritten so public/help-site/media serves on
+ * the help host. tests/landing.test.mjs pins this list. */
 export const config = {
-  matcher: ["/((?!_next|icon.svg|favicon.ico).*)"],
+  matcher: [
+    "/((?!api(?:/|$)|_next/|favicon\\.ico$|icon\\d*\\.\\w+$|apple-icon\\d*\\.\\w+$|robots\\.txt$|sitemap\\.xml$|manifest\\.(?:json|webmanifest)$|opengraph-image|twitter-image).*)",
+  ],
 };

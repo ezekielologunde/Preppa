@@ -123,7 +123,7 @@ export function WaitlistForm({
           className={`mt-2 text-[12.5px] font-semibold ${onOrange ? "text-ink/80" : onDark ? "text-white/70" : hero ? "" : "text-ink-soft"}`}
           style={hero ? { color: "var(--hero-text-mute)" } : undefined}
         >
-          No spam — one email when we launch on your block.
+          No spam. Just one email when Preppa opens near you.
         </p>
       )}
     </form>

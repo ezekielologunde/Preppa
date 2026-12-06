@@ -6,18 +6,17 @@ import { Icon } from "./Icon";
 
 const HELP = "https://help.preppa.live";
 const APP = "https://app.preppa.live";
-const TICKER = ["WEST AFRICAN", "SOUL FOOD", "OAXACAN", "HALAL & DESI", "ITALIAN COMFORT", "HEALTHY & SEAFOOD"];
 
+// Pre-launch: every chip must be true today. No cooks, ratings or live supply are claimed.
 const TRUST = [
-  { icon: "check", label: "Approved local cooks" },
-  { icon: "shield", label: "Secure payments & payouts" },
-  { icon: "spark", label: "Meals, plans & experiences" },
+  { icon: "spark", label: "Launching soon" },
+  { icon: "users", label: "One neighborhood at a time" },
+  { icon: "check", label: "Cooks apply and are reviewed" },
 ] as const;
 
-/** Committed warm-dark, photography-led hero. Real food photography carries the
- * section; one bright-orange accent, Bricolage display, and a real verified-cook
- * trust chip. Content is fully visible by default — the `lh-rise` entrance is a
- * transform-only enhancement (see globals.css), so it never ships blank. */
+/** Committed warm-dark, photography-led hero. Sample food photography carries the
+ * section; one bright-orange accent, Bricolage display, and honest pre-launch copy.
+ * Content is fully visible by default — the `lh-rise` entrance is a transform-only enhancement (see globals.css), so it never ships blank. */
 export function Hero() {
   return (
     <section id="top" className="lhero relative min-h-dvh overflow-hidden flex flex-col">
@@ -47,15 +46,13 @@ export function Hero() {
           {/* Left — copy + waitlist + trust */}
           <div className="min-w-0">
             <h1 className="lh-title lh-rise text-[clamp(44px,7.4vw,84px)]">
-              Better than takeout.
-              <br />
-              Made <span className="lh-accent">three doors down.</span>
+              Know who <span className="lh-accent">made dinner.</span>
             </h1>
 
             <p className="lh-sub lh-rise mt-6 max-w-[34rem] text-[16px] md:text-[19px] leading-relaxed font-medium" style={{ animationDelay: "0.06s" }}>
-              Fresh, home-cooked meals from the most talented cooks in your neighborhood —
-              affordable, on demand, and honestly better than the spot you keep reordering
-              from. Drop your ZIP and get in before your block does.
+              Preppa is a new way to order home-cooked meals from cooks in your neighborhood.
+              We haven&rsquo;t launched yet, so ordering isn&rsquo;t open. Leave your email and ZIP
+              for early access, and we&rsquo;ll let you know when Preppa opens near you.
             </p>
 
             <div className="lh-rise mt-8" style={{ animationDelay: "0.12s" }}>
@@ -79,25 +76,10 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Cuisine marquee — dot separators (no emoji) */}
-      <div aria-hidden="true" className="relative z-10 overflow-hidden border-t py-3.5" style={{ borderColor: "var(--line)" }}>
-        <div className="marquee-track flex w-max gap-8 whitespace-nowrap">
-          {[...TICKER, ...TICKER].map((t, i) => (
-            <span
-              key={i}
-              className="flex items-center gap-8 font-display font-extrabold tracking-tight text-[clamp(14px,1.8vw,20px)]"
-              style={{ color: "rgba(30,18,8,.82)" }}
-            >
-              {t} <span className="w-2 h-2 rounded-full" style={{ background: "var(--pink)" }} />
-            </span>
-          ))}
-        </div>
-      </div>
-
       {/* Compliance / social strip */}
       <div className="relative z-10 border-t" style={{ borderColor: "var(--line)" }}>
         <div className="max-w-[1180px] w-full mx-auto px-6 md:px-8 py-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[12px]" style={{ color: "var(--ink-soft)" }}>
-          <p>© 2026 Preppa, Inc. · Payments by Stripe</p>
+          <p>© 2026 Preppa</p>
           <nav className="flex flex-wrap items-center gap-x-5 gap-y-1 font-semibold">
             <a href={HELP} className="transition-opacity hover:opacity-70">Help</a>
             <a href={`${HELP}/legal/terms`} className="transition-opacity hover:opacity-70">Terms</a>

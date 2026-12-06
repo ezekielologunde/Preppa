@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { helpMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Cook Agreement — Preppa Help" };
+export const metadata: Metadata = helpMetadata("/legal/cook-agreement", "Cook Agreement — Preppa Help");
 
 // Reused verbatim from preppa-app/src/lib/cookAgreement.ts — keep these two files in sync.
 const COOK_AGREEMENT_VERSION = "2026-07-draft-2";

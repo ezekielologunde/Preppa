@@ -23,6 +23,12 @@ export function HelpShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
+      <div className="border-b border-line bg-card">
+        <p className="max-w-[1280px] mx-auto px-6 py-2.5 text-[13px] font-semibold text-ink-2">
+          Preppa hasn&rsquo;t launched yet. Ordering isn&rsquo;t open in most areas, and these guides describe how it will work.
+        </p>
+      </div>
+
       <div className="flex-1">{children}</div>
 
       <footer className="border-t border-line">
@@ -35,7 +41,7 @@ export function HelpShell({ children }: { children: ReactNode }) {
             <a href="mailto:accessibility@preppa.live" className="hover:text-ink transition-colors">accessibility@preppa.live</a>
           </nav>
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-ink-soft">
-            <p>© 2026 Preppa, Inc. · <a href="https://preppa.live" className="underline hover:text-ink">preppa.live</a></p>
+            <p>© 2026 Preppa · <a href="https://preppa.live" className="underline hover:text-ink">preppa.live</a></p>
             <p>Preppers are independent food providers. Requirements vary by location.</p>
           </div>
         </div>

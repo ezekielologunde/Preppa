@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Icon } from "./Icon";
 
 /** Interactive, "motion-designed" photo composition for the hero. Everything is
  * fully visible by default — motion only enhances:
@@ -51,28 +50,9 @@ export function HeroPhotos() {
         style={{ x: mainX, y: mainY, rotateX: mainRotX, rotateY: mainRotY, transformStyle: "preserve-3d" }}
       >
         <div className="lh-photo lh-float aspect-[4/5]">
-          <img className="lh-kenburns" src="/hero-meal.jpg" width={880} height={1100} fetchPriority="high" decoding="async" alt="Fresh meal-prep boxes — kale, egg, avocado and roasted vegetables packed by a local Preppa" />
+          <img className="lh-kenburns" src="/hero-meal.jpg" width={880} height={1100} fetchPriority="high" decoding="async" alt="Meal-prep boxes with kale, egg, avocado and roasted vegetables" />
           <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(to top, #180B05, rgba(24,11,5,.08) 55%, transparent)" }} />
-          <div className="absolute left-4 top-4"><span className="lh-live">Meal drop live</span></div>
-          <div className="absolute inset-x-4 bottom-4">
-            <div className="lh-preppa">
-              <span className="relative block w-11 h-11 shrink-0 overflow-hidden rounded-full">
-                <img src="/hero-cook.jpg" alt="Chef Amara, a verified local cook" className="w-full h-full object-cover" />
-              </span>
-              <span className="flex min-w-0 flex-col pr-1">
-                <span className="flex items-center gap-1.5 font-bold leading-tight text-[15px]">
-                  Chef Amara <span className="lh-accent inline-flex"><Icon name="check" size={15} /></span>
-                </span>
-                <span className="mt-0.5 flex items-center gap-2 text-xs" style={{ color: "rgba(255,243,228,.72)" }}>
-                  West African · 2.4 mi
-                  <span className="inline-flex items-center gap-1">
-                    <svg width="12" height="12" viewBox="0 0 24 24" style={{ fill: "var(--orange)" }} aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01z" /></svg>
-                    4.9
-                  </span>
-                </span>
-              </span>
-            </div>
-          </div>
+          <span className="absolute bottom-3 left-4 text-[11px] font-semibold" style={{ color: "rgba(255,243,228,.72)" }}>Sample photo</span>
         </div>
       </motion.div>
 
@@ -83,7 +63,7 @@ export function HeroPhotos() {
       >
         <div className="lh-photo lh-float-2">
           <div className="relative aspect-square">
-            <img src="/hero-curry.jpg" alt="Chickpea curry with rice and avocado, packed in a meal-prep box" />
+            <img src="/hero-curry.jpg" alt="Chickpea curry with rice and avocado in a meal-prep box" />
           </div>
         </div>
       </motion.div>

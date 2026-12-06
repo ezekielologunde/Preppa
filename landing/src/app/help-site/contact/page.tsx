@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { helpMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 
-export const metadata: Metadata = { title: "Contact Support — Preppa Help" };
+export const metadata: Metadata = helpMetadata("/contact", "Contact Support — Preppa Help");
 
 export default function Page() {
   return (

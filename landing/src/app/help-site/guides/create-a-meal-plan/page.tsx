@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { helpMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Create a meal plan — Preppa Help" };
+export const metadata: Metadata = helpMetadata("/guides/create-a-meal-plan", "Create a meal plan — Preppa Help");
 
 export default function Page() {
   return (

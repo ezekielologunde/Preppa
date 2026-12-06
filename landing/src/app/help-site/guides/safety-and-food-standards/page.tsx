@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { helpMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Safety and food standards — Preppa Help" };
+export const metadata: Metadata = helpMetadata("/guides/safety-and-food-standards", "Safety and food standards — Preppa Help");
 
 export default function Page() {
   return (
@@ -17,8 +18,9 @@ export default function Page() {
 
       <h2>Reviewing cook applications</h2>
       <p>
-        Every Prepper goes through identity verification and an application review before their
-        kitchen goes live. Cooks are approved individually, and Preppa can suspend or remove a
+        Every Prepper applies, and Preppa reviews the application. A cook&rsquo;s meals aren&rsquo;t
+        visible to customers until their Stripe payout setup is active, and that setup includes
+        identity verification by Stripe. Cooks are approved individually, and Preppa can suspend or remove a
         kitchen if standards aren&rsquo;t met. Reviewing an application is not a kitchen inspection
         or a guarantee of any dish.
       </p>
