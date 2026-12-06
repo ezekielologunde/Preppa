@@ -103,12 +103,12 @@ test("signup inputs use 16px text and offer autofill", () => {
   assert.match(inputs[1], /autoComplete="postal-code"/);
 });
 
-test("hero links are at least 44px tap targets", () => {
-  const s = read("src/components/Hero.tsx");
-  const links = s.match(/<a\s[^>]*>/g) ?? [];
-  assert.ok(links.length >= 8, `expected header and footer links, found ${links.length}`);
-  for (const a of links) assert.match(a, /(?<![\w:-])(?:min-h-11|h-11)(?![\w-])|FOOTER_LINK/, a);
-  assert.match(s, /const FOOTER_LINK = "[^"]*\bmin-h-11\b[^"]*\bmin-w-11\b/);
+test("page links are at least 44px tap targets", () => {
+  const parts = ["Hero", "Sections", "Footer"].map((n) => read(`src/components/${n}.tsx`));
+  const links = parts.flatMap((s) => s.match(/<a\s[^>]*>/g) ?? []);
+  assert.ok(links.length >= 10, `expected header, section and footer links, found ${links.length}`);
+  for (const a of links) assert.match(a, /(?<![\w:-])(?:min-h-11|h-11|h-14)(?![\w-])|FOOTER_LINK/, a);
+  assert.match(parts[2], /const FOOTER_LINK = "[^"]*\bmin-h-11\b[^"]*\bmin-w-11\b/);
 });
 
 test("the photo hidden on phones is only requested from the sm breakpoint up", () => {
