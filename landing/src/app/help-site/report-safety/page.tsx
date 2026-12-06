@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { helpMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { PublicSupportForm } from "@/components/PublicSupportForm";
 
-export const metadata: Metadata = { title: "Report a safety issue — Preppa Help" };
+export const metadata: Metadata = helpMetadata("/report-safety", "Report a safety issue — Preppa Help");
 
 const CATEGORIES = [
   "Suspected foodborne illness", "Unsafe food handling", "Undisclosed allergen",

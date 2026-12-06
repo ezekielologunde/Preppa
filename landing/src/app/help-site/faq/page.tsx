@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { helpMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 
-export const metadata: Metadata = { title: "FAQ — Preppa Help" };
+export const metadata: Metadata = helpMetadata("/faq", "FAQ — Preppa Help");
 
 const FAQS: { q: string; a: React.ReactNode }[] = [
   {
     q: "What is Preppa?",
-    a: "Preppa is a marketplace for homemade food. You order weekly meal prep, meal plans, local meals, catering, and food experiences from ID-verified independent cooks near you. Preppa doesn’t cook — every dish is made by an individual Prepper.",
+    a: "Preppa is a marketplace for homemade food. You order weekly meal prep, meal plans, local meals, catering, and food experiences from independent cooks near you. Preppa doesn’t cook. Every dish is made by an individual Prepper.",
   },
   {
     q: "How do I pay? Is there cash on delivery?",
@@ -33,12 +34,13 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
-    q: "Are the cooks verified?",
+    q: "How are cooks checked?",
     a: (
       <>
-        Yes — every Prepper&rsquo;s identity is verified and their application reviewed before their
-        kitchen goes live, and Preppa can suspend kitchens that don&rsquo;t meet our standards. It&rsquo;s
-        not a health inspection or a guarantee — see{" "}
+        Every cook applies, and Preppa reviews the application. A cook&rsquo;s meals aren&rsquo;t visible to
+        customers until their Stripe payout setup is active, and that setup includes identity
+        verification by Stripe. Preppa can suspend kitchens that don&rsquo;t meet our standards. None of
+        this is a health inspection or a guarantee. See{" "}
         <Link href="/guides/safety-and-food-standards" className="underline">Safety and food standards</Link>.
       </>
     ),
@@ -57,7 +59,8 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
     q: "How do I become a Prepper?",
     a: (
       <>
-        Apply in the app, get verified, and set up your kitchen. Start with{" "}
+        Apply in the app. Once your application is approved and your Stripe payouts are set up
+        (Stripe checks your identity as part of that), your meals can go live. Start with{" "}
         <Link href="/guides/post-your-first-meal" className="underline">How to post your first meal</Link>{" "}
         and <Link href="/guides/set-up-payout" className="underline">How to set up payouts</Link>.
       </>

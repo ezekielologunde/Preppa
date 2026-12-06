@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { helpMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "How subscriptions work — Preppa Help" };
+export const metadata: Metadata = helpMetadata("/guides/how-subscriptions-work", "How subscriptions work — Preppa Help");
 
 export default function Page() {
   return (

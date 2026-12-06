@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import { MotionConfig } from "framer-motion";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
 import "./globals.css";
 
 // One characterful family, committed weight contrast — deliberately NOT the
@@ -13,26 +14,22 @@ const bricolage = Bricolage_Grotesque({
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const TITLE = "Preppa | Meal Prep, Local Cooks and Food Experiences";
-const DESCRIPTION =
-  "Discover weekly meal prep, meal plans, local food services and food experiences from trusted Preppers near you.";
-
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   metadataBase: new URL("https://preppa.live"),
-  alternates: { canonical: "https://preppa.live" },
+  // No canonical or openGraph.url here: every route (including the help.preppa.live
+  // pages) sets its own, so nothing inherits preppa.live by accident.
   openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: "https://preppa.live",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     siteName: "Preppa",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: TITLE,
-    description: DESCRIPTION,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
 };
 

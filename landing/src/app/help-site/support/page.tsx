@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { helpMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { PublicSupportForm } from "@/components/PublicSupportForm";
 
-export const metadata: Metadata = { title: "Contact Support — Preppa Help" };
+export const metadata: Metadata = helpMetadata("/support", "Contact Support — Preppa Help");
 
 const CATEGORIES = [
   "Account", "Order", "Meal plan", "Subscription", "Payment", "Payout", "Refund",

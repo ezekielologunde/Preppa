@@ -23,14 +23,16 @@ export function HeroGlow() {
     x.set(r0.width * 0.72);
     y.set(r0.height * 0.18);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    function onMove(e: MouseEvent) {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    function onMove(e: PointerEvent) {
+      if (e.pointerType !== "mouse") return;
       const r = section!.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
       x.set(e.clientX - r.left);
       y.set(e.clientY - r.top);
     }
-    window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
   }, [x, y]);
 
   return <motion.div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" style={{ background: bg }} />;

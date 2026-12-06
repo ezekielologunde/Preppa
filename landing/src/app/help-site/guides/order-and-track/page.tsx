@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { helpMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "How to order and track meals — Preppa Help" };
+export const metadata: Metadata = helpMetadata("/guides/order-and-track", "How to order and track meals — Preppa Help");
 
 export default function Page() {
   return (
@@ -10,7 +11,8 @@ export default function Page() {
       <h2>1. Find a cook near you</h2>
       <p>
         Browse Preppers in your area, open a storefront, and see their menu, prices, and what
-        they&rsquo;re offering this week. Every cook is an ID-verified local — see{" "}
+        they&rsquo;re offering this week. Every cook&rsquo;s application is reviewed, and their meals only
+        appear once their Stripe payout setup, which includes an identity check, is active. See{" "}
         <a href="/guides/safety-and-food-standards" className="underline">Safety and food standards</a>.
       </p>
 
