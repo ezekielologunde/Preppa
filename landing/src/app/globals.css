@@ -156,6 +156,9 @@ button:focus-visible,
 .lh-accent { color: var(--orange-deep); }
 .lh-sub { color: rgba(30,18,8,.72); }
 .lh-chip { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .85rem; border-radius: 999px; font-size: .82rem; font-weight: 600; white-space: nowrap; color: var(--ink); background: rgba(30,18,8,.05); border: 1px solid rgba(30,18,8,.10); }
+/* 3D depth only where a mouse can drive it; touch screens get the flat photo and no Ken Burns loop. */
+@media (hover: hover) and (pointer: fine) { .lh-persp { perspective: 1000px; } }
+@media (pointer: coarse) { .lh-kenburns { animation: none; } }
 .lh-photo { position: relative; overflow: hidden; border-radius: 1.75rem; box-shadow: 0 30px 70px rgba(150,60,20,.20); }
 .lh-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* Entrance: content is FULLY VISIBLE by default (SSR / no-JS / headless safe).

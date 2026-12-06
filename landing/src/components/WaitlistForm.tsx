@@ -80,9 +80,10 @@ export function WaitlistForm({
     );
   }
 
+  // @container: narrower than 28rem the fields stack (email, then ZIP + button); at 28rem and up they sit in one row.
   return (
-    <form onSubmit={onSubmit} className="w-full max-w-md">
-      <div className="flex flex-col sm:flex-row gap-2.5">
+    <form onSubmit={onSubmit} className="@container w-full max-w-[34rem]">
+      <div className="grid grid-cols-[6rem_1fr] gap-2.5 @md:flex @md:flex-row">
         <input
           type="email"
           name="email"
@@ -93,7 +94,7 @@ export function WaitlistForm({
           onChange={(e) => setEmail(e.target.value)}
           aria-label="Email address"
           aria-invalid={status === "error"}
-          className={`h-14 sm:flex-1 sm:min-w-0 px-4 rounded-xl border-2 text-base font-medium outline-none transition-colors ${inputCls} ${status === "error" ? "!border-ember" : ""}`}
+          className={`h-14 col-span-2 @md:flex-1 @md:min-w-0 px-4 rounded-xl border-2 text-base font-medium outline-none transition-colors ${inputCls} ${status === "error" ? "!border-ember" : ""}`}
         />
         <input
           type="text"
@@ -104,12 +105,12 @@ export function WaitlistForm({
           value={zip}
           onChange={(e) => setZip(e.target.value)}
           aria-label="ZIP code (optional)"
-          className={`sm:w-24 h-14 px-4 rounded-xl border-2 text-base font-medium outline-none transition-colors ${inputCls}`}
+          className={`@md:w-24 h-14 min-w-0 px-4 rounded-xl border-2 text-base font-medium outline-none transition-colors ${inputCls}`}
         />
         <button
           type="submit"
           disabled={status === "submitting"}
-          className={`h-14 px-6 rounded-xl font-bold shrink-0 transition-all hover:-translate-y-0.5 disabled:opacity-60 ${btnCls}`}
+          className={`h-14 px-4 @md:px-6 rounded-xl font-bold @md:shrink-0 transition-all hover:-translate-y-0.5 disabled:opacity-60 ${btnCls}`}
         >
           {status === "submitting" ? "Joining…" : cta}
         </button>

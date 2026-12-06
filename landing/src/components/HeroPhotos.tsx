@@ -26,8 +26,13 @@ export function HeroPhotos() {
   function reduced() {
     return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
-  function handleMove(e: React.MouseEvent<HTMLDivElement>) {
-    if (reduced()) return;
+  // Parallax is for a real mouse only. A tap on a touch screen fires synthetic mouse events too,
+  // so gate on the pointer type and on a hover-capable fine pointer, not on the width.
+  function canHover() {
+    return typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  }
+  function handleMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "mouse" || !canHover() || reduced()) return;
     const r = e.currentTarget.getBoundingClientRect();
     mx.set((e.clientX - r.left) / r.width - 0.5);
     my.set((e.clientY - r.top) / r.height - 0.5);
@@ -39,13 +44,14 @@ export function HeroPhotos() {
 
   return (
     <div
-      onMouseMove={handleMove}
-      onMouseLeave={reset}
-      className="relative mx-auto w-full max-w-[460px] lg:mx-0 lg:max-w-none"
-      style={{ perspective: 1000 }}
+      onPointerMove={handleMove}
+      onPointerLeave={reset}
+      onPointerCancel={reset}
+      className="lh-persp relative w-full max-w-[460px] lg:max-w-none"
     >
       {/* Main meal photo — parallax (outer) + float (inner) + Ken Burns (img) */}
       <motion.div
+        data-testid="hero-parallax"
         className="relative"
         style={{ x: mainX, y: mainY, rotateX: mainRotX, rotateY: mainRotY, transformStyle: "preserve-3d" }}
       >
@@ -58,7 +64,7 @@ export function HeroPhotos() {
 
       {/* Secondary tile — travels further on parallax (reads as closer) */}
       <motion.div
-        className="absolute -bottom-6 -right-4 hidden w-32 sm:block lg:-right-8 lg:w-40"
+        className="absolute -bottom-6 -right-4 hidden w-32 sm:block lg:-right-4 lg:w-40"
         style={{ x: tileX, y: tileY }}
       >
         <div className="lh-photo lh-float-2">
