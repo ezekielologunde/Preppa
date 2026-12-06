@@ -10,7 +10,7 @@ const BOX = "w-full mx-auto max-w-[1180px] xl:max-w-[1320px] min-[1680px]:max-w-
 
 // Every chip must be true today. No cook counts, ratings or live supply are claimed.
 const TRUST = [
-  { icon: "spark", label: "Now open" },
+  { icon: "spark", label: "Cooks now applying" },
   { icon: "users", label: "One neighborhood at a time" },
   { icon: "check", label: "Cooks apply and are reviewed" },
 ] as const;
@@ -51,8 +51,8 @@ export function Hero() {
             </h1>
 
             <p className="lh-sub lh-rise mt-6 max-w-[34rem] text-[16px] md:text-[19px] leading-relaxed font-medium" style={{ animationDelay: "0.06s" }}>
-              Preppa is open. Browse home cooks in your neighborhood, see who is behind every
-              meal, and order for pickup or delivery.
+              Preppa is open for sign-up. Create your account and apply to cook, or get an email the
+              moment ordering opens near you.
             </p>
 
             <div className="lh-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "0.12s" }}>
