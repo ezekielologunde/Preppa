@@ -85,22 +85,26 @@ export function WaitlistForm({
       <div className="flex flex-col sm:flex-row gap-2.5">
         <input
           type="email"
+          name="email"
+          autoComplete="email"
           required
           placeholder="you@email.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           aria-label="Email address"
           aria-invalid={status === "error"}
-          className={`h-14 sm:flex-1 sm:min-w-0 px-4 rounded-xl border-2 text-[15px] font-medium outline-none transition-colors ${inputCls} ${status === "error" ? "!border-ember" : ""}`}
+          className={`h-14 sm:flex-1 sm:min-w-0 px-4 rounded-xl border-2 text-base font-medium outline-none transition-colors ${inputCls} ${status === "error" ? "!border-ember" : ""}`}
         />
         <input
           type="text"
+          name="zip"
+          autoComplete="postal-code"
           inputMode="numeric"
           placeholder="ZIP"
           value={zip}
           onChange={(e) => setZip(e.target.value)}
           aria-label="ZIP code (optional)"
-          className={`sm:w-24 h-14 px-4 rounded-xl border-2 text-[15px] font-medium outline-none transition-colors ${inputCls}`}
+          className={`sm:w-24 h-14 px-4 rounded-xl border-2 text-base font-medium outline-none transition-colors ${inputCls}`}
         />
         <button
           type="submit"
@@ -123,7 +127,7 @@ export function WaitlistForm({
           className={`mt-2 text-[12.5px] font-semibold ${onOrange ? "text-ink/80" : onDark ? "text-white/70" : hero ? "" : "text-ink-soft"}`}
           style={hero ? { color: "var(--hero-text-mute)" } : undefined}
         >
-          No spam. Just one email when Preppa opens near you.
+          No spam. Only emails about your signup and our opening.
         </p>
       )}
     </form>

@@ -88,10 +88,33 @@ test("no false company, cook or verification claims in src", () => {
   const files = walk(path.join(ROOT, "src")).filter((f) => /\.(tsx?|css)$/.test(f));
   for (const f of files) {
     const s = fs.readFileSync(f, "utf8");
-    for (const bad of ["Preppa, Inc", "Preppa Inc", "Chef Amara", "ID-verified", "Meal drop", "2.4 mi", "Better than takeout", "in most areas"]) {
+    for (const bad of ["Preppa, Inc", "Preppa Inc", "Chef Amara", "ID-verified", "Meal drop", "2.4 mi", "Better than takeout", "in most areas", "Just one email"]) {
       assert.ok(!s.includes(bad), `${path.relative(ROOT, f)} contains "${bad}"`);
     }
   }
+});
+
+test("signup inputs use 16px text and offer autofill", () => {
+  const s = read("src/components/WaitlistForm.tsx");
+  const inputs = s.match(/<input\b[\s\S]*?\/>/g) ?? [];
+  assert.equal(inputs.length, 2);
+  for (const i of inputs) assert.match(i, /(?<![\w:-])text-base(?![\w-])/, "iOS zooms on focus below 16px");
+  assert.match(inputs[0], /autoComplete="email"/);
+  assert.match(inputs[1], /autoComplete="postal-code"/);
+});
+
+test("hero links are at least 44px tap targets", () => {
+  const s = read("src/components/Hero.tsx");
+  const links = s.match(/<a\s[^>]*>/g) ?? [];
+  assert.ok(links.length >= 8, `expected header and footer links, found ${links.length}`);
+  for (const a of links) assert.match(a, /(?<![\w:-])(?:min-h-11|h-11)(?![\w-])|FOOTER_LINK/, a);
+  assert.match(s, /const FOOTER_LINK = "[^"]*\bmin-h-11\b[^"]*\bmin-w-11\b/);
+});
+
+test("the photo hidden on phones is only requested from the sm breakpoint up", () => {
+  const s = read("src/components/HeroPhotos.tsx");
+  assert.match(s, /<source media="\(min-width: 40rem\)" srcSet="\/hero-curry\.jpg"/);
+  assert.doesNotMatch(s, /<img[^>]*src="\/hero-curry\.jpg"/);
 });
 
 test("hero headline is the approved one", () => {

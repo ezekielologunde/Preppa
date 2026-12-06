@@ -63,7 +63,11 @@ export function HeroPhotos() {
       >
         <div className="lh-photo lh-float-2">
           <div className="relative aspect-square">
-            <img src="/hero-curry.jpg" alt="Chickpea curry with rice and avocado in a meal-prep box" />
+            {/* The tile is hidden below the sm breakpoint (40rem), so phones get a blank pixel and never fetch the photo. */}
+            <picture className="block h-full">
+              <source media="(min-width: 40rem)" srcSet="/hero-curry.jpg" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Chickpea curry with rice and avocado in a meal-prep box" />
+            </picture>
           </div>
         </div>
       </motion.div>
