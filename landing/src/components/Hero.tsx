@@ -33,9 +33,11 @@ export function Hero() {
           <a href={APP} className="inline-flex h-10 px-5 items-center rounded-full bg-orange text-white text-[13px] font-bold shadow-[0_8px_22px_rgba(242,107,29,.32)] transition-all hover:-translate-y-0.5 hover:bg-orange-deep">
             Launch app
           </a>
-          <span className="lh-chip hidden sm:inline-flex">
+          <span className="hidden sm:inline-flex">
+          <span className="lh-chip">
             <span className="w-[7px] h-[7px] rounded-full animate-pulse" style={{ background: "var(--pink)" }} />
             <span className="uppercase tracking-[0.14em] text-[11px] font-bold">Launching soon</span>
+          </span>
           </span>
         </div>
       </header>

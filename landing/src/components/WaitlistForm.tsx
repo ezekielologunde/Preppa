@@ -91,7 +91,7 @@ export function WaitlistForm({
           onChange={(e) => setEmail(e.target.value)}
           aria-label="Email address"
           aria-invalid={status === "error"}
-          className={`flex-1 h-14 px-4 rounded-xl border-2 text-[15px] font-medium outline-none transition-colors ${inputCls} ${status === "error" ? "!border-ember" : ""}`}
+          className={`h-14 sm:flex-1 sm:min-w-0 px-4 rounded-xl border-2 text-[15px] font-medium outline-none transition-colors ${inputCls} ${status === "error" ? "!border-ember" : ""}`}
         />
         <input
           type="text"
