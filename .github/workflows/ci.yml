@@ -17,6 +17,10 @@ jobs:
   guardrails:
     name: Guardrails (forbidden-identifier + secrets)
     runs-on: ubuntu-latest
+    # gitleaks lists a pull request's commits, so this job also needs to read PRs.
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,6 +38,11 @@ jobs:
         uses: gitleaks/gitleaks-action@v2
         env:
           GITLEAKS_CONFIG: gitleaks.toml
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # No PR comments (would need write access) and no report artifact:
+          # this repo is public, so a report could expose whatever it found.
+          GITLEAKS_ENABLE_COMMENTS: false
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
 
   quality:
     name: Lint + typecheck
