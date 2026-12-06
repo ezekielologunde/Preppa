@@ -61,7 +61,7 @@ export function Hero() {
             </p>
 
             <div className="lh-rise mt-8" style={{ animationDelay: "0.12s" }}>
-              <WaitlistForm tone="light" cta="Get early access" />
+              <WaitlistForm tone="light" cta="Notify me" />
             </div>
 
             <div className="lh-rise mt-8 flex flex-col items-start gap-2.5 sm:flex-row sm:flex-wrap" style={{ animationDelay: "0.18s" }}>

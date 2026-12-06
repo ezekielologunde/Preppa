@@ -5,7 +5,7 @@ export const HELP_URL = "https://help.preppa.live";
 
 export const SITE_TITLE = "Preppa | Meal Prep, Local Cooks and Food Experiences";
 export const SITE_DESCRIPTION =
-  "Preppa is a new way to order home-cooked meals from cooks in your neighborhood. We're launching soon, one neighborhood at a time. Join the waitlist for early access.";
+  "Preppa is a new way to order home-cooked meals from cooks in your neighborhood. We're launching soon, one neighborhood at a time. Leave your email to hear when we open near you.";
 
 export const HELP_DESCRIPTION =
   "Guides for using Preppa, plus our Terms, Privacy Policy, and Cook Agreement.";
