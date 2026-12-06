@@ -88,8 +88,12 @@ test("no false company, cook or verification claims in src", () => {
   const files = walk(path.join(ROOT, "src")).filter((f) => /\.(tsx?|css)$/.test(f));
   for (const f of files) {
     const s = fs.readFileSync(f, "utf8");
-    for (const bad of ["Preppa, Inc", "Chef Amara", "ID-verified"]) {
+    for (const bad of ["Preppa, Inc", "Preppa Inc", "Chef Amara", "ID-verified", "Meal drop", "2.4 mi", "Better than takeout", "in most areas"]) {
       assert.ok(!s.includes(bad), `${path.relative(ROOT, f)} contains "${bad}"`);
     }
   }
+});
+
+test("hero headline is the approved one", () => {
+  assert.ok(fs.readFileSync(path.join(ROOT, "src/components/Hero.tsx"), "utf8").includes('Know who <span className="lh-accent">made dinner.</span>'));
 });

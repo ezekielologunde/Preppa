@@ -52,7 +52,7 @@ const SHELL = (bodyHtml: string) => `<!doctype html><html><body style="margin:0;
 <tr><td style="padding-bottom:20px"><span style="display:inline-block;background:#F26B1D;color:#fff;font-weight:800;font-size:15px;letter-spacing:-.02em;border-radius:8px;padding:8px 12px">preppa</span></td></tr>
 ${bodyHtml}
 <tr><td style="padding-top:28px;border-top:1px solid #ECDAC6;color:#7A6250;font-size:12px;line-height:1.6">
-Preppa · Home-cooked food from cooks near you.<br>
+Preppa · Home-cooked food, launching soon.<br>
 Questions? <a href="mailto:support@preppa.live" style="color:#B23A0E">support@preppa.live</a> · <a href="https://help.preppa.live" style="color:#B23A0E">Help Center</a>
 </td></tr>
 </table></td></tr></table></body></html>`;
@@ -74,7 +74,7 @@ Thanks for signing up. Preppa is a new marketplace for homemade food from cooks 
 How it works: https://help.preppa.live
 Questions: support@preppa.live
 
-Preppa · Home-cooked food from cooks near you.`;
+Preppa · Home-cooked food, launching soon.`;
   return { subject, html, text };
 }
 

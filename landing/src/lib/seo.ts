@@ -20,5 +20,6 @@ export function helpMetadata(path: string, title: string, description: string = 
     description,
     alternates: { canonical: url },
     openGraph: { title, description, url, siteName: "Preppa Help", type: "website" },
+    twitter: { card: "summary", title, description },
   };
 }
