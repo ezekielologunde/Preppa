@@ -120,3 +120,143 @@ test("the photo hidden on phones is only requested from the sm breakpoint up", (
 test("hero headline is the approved one", () => {
   assert.ok(fs.readFileSync(path.join(ROOT, "src/components/Hero.tsx"), "utf8").includes('Know who <span className="lh-accent">made dinner.</span>'));
 });
+
+// ---- Crawl surface: robots, sitemap, host routing (SEO Phase A) ----
+const crawl = await import("../src/lib/crawl.ts");
+
+test("help-host rewrite also skips llms files, manifest and the share image", () => {
+  const re = middlewareMatcher();
+  for (const p of ["/llms.txt", "/llms-full.txt", "/manifest.webmanifest", "/opengraph-image", "/opengraph-image-abc123"]) {
+    assert.equal(re.test(p), false, `${p} must not be rewritten`);
+  }
+  // An unrelated page that merely contains the word must still be rewritten.
+  assert.equal(re.test("/guides/llms-explained"), true);
+});
+
+test("siteForHost maps only the real hosts and rejects lookalikes", () => {
+  const k = crawl.siteForHost;
+  assert.equal(k("preppa.live"), "main");
+  assert.equal(k("PREPPA.LIVE:443"), "main");
+  assert.equal(k("www.preppa.live"), "main");
+  assert.equal(k("help.preppa.live"), "help");
+  for (const h of ["", null, undefined, "localhost:3000", "help.localhost:3000", "preppa-abc123.vercel.app", "preppa.live.evil.com", "xpreppa.live", "app.preppa.live", "help.preppa.live.evil.com"]) {
+    assert.equal(k(h), "other", `${h} must not be a public host`);
+  }
+});
+
+test("registry origins match the canonical constants in seo.ts", () => {
+  const seo = read("src/lib/seo.ts");
+  assert.ok(seo.includes(`SITE_URL = "${crawl.MAIN_ORIGIN}"`));
+  assert.ok(seo.includes(`HELP_URL = "${crawl.HELP_ORIGIN}"`));
+});
+
+test("robots.txt is per host and never points at the other host", () => {
+  const main = crawl.robotsTxt("main");
+  const help = crawl.robotsTxt("help");
+  assert.match(main, /^Sitemap: https:\/\/preppa\.live\/sitemap\.xml$/m);
+  assert.match(help, /^Sitemap: https:\/\/help\.preppa\.live\/sitemap\.xml$/m);
+  assert.ok(!main.includes("help.preppa.live"));
+  assert.ok(!help.replace("help.preppa.live", "").includes("preppa.live"));
+  for (const body of [main, help]) {
+    assert.match(body, /^User-agent: \*\nDisallow: \/api\/\nAllow: \/$/m);
+    assert.ok(body.indexOf("Disallow: /api/") < body.indexOf("Allow: /"), "Disallow first for first-match parsers");
+    assert.ok(!/^Disallow: \/$/m.test(body.split("\n\n")[0]), "public hosts must not disallow everything for *");
+  }
+});
+
+test("robots.txt AI policy: search and user bots allowed, training bots blocked", () => {
+  const body = crawl.robotsTxt("main");
+  const group = (ua) => body.split("\n\n").find((g) => g.startsWith(`User-agent: ${ua}\n`));
+  for (const ua of ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "xAI-SearchBot", "GrokBot", "xAI-Grok", "Grok-DeepSearch"]) {
+    assert.match(group(ua) ?? "", /\nAllow: \/$/m, `${ua} should be allowed`);
+  }
+  for (const ua of ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "Bytespider"]) {
+    assert.match(group(ua) ?? "", /\nDisallow: \/$/, `${ua} should be blocked`);
+  }
+});
+
+test("unknown hosts (previews, localhost) are disallowed and have no sitemap", () => {
+  assert.equal(crawl.robotsTxt("other"), "User-agent: *\nDisallow: /\n");
+  assert.equal(crawl.sitemapXml("other"), null);
+});
+
+test("sitemaps list only their own host, once each, with absolute URLs", () => {
+  for (const [kind, origin] of [["main", "https://preppa.live"], ["help", "https://help.preppa.live"]]) {
+    const xml = crawl.sitemapXml(kind);
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    assert.ok(locs.length >= 1);
+    assert.equal(new Set(locs).size, locs.length, `${kind}: duplicate URL`);
+    for (const l of locs) {
+      assert.ok(l === origin || l.startsWith(`${origin}/`), `${kind}: ${l} is not on ${origin}`);
+      assert.ok(!l.includes("/help-site"), `${kind}: ${l} leaks the internal /help-site prefix`);
+      assert.ok(!l.includes("/api"), `${kind}: ${l} must not list an API route`);
+    }
+    assert.ok(!/<lastmod>/.test(xml), "no invented lastmod");
+  }
+  assert.deepEqual([...crawl.sitemapXml("main").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]), ["https://preppa.live"]);
+});
+
+test("the page registry matches the help pages that exist on disk", () => {
+  const dir = path.join(ROOT, "src/app/help-site");
+  const onDisk = walk(dir)
+    .filter((f) => path.basename(f) === "page.tsx")
+    .map((f) => path.relative(dir, path.dirname(f)).split(path.sep).join("/"))
+    .map((rel) => (rel === "" ? "/" : `/${rel}`))
+    .sort();
+  assert.deepEqual(crawl.HELP_PAGES.map((p) => p.path).sort(), onDisk);
+});
+
+test("the robots and sitemap routes read the Host header and never ship noindex", () => {
+  for (const r of ["src/app/robots.txt/route.ts", "src/app/sitemap.xml/route.ts"]) {
+    const s = read(r);
+    assert.match(s, /req\.headers\.get\("host"\)/);
+    assert.match(s, /force-dynamic/);
+  }
+  for (const f of walk(path.join(ROOT, "src")).filter((f) => /\.(tsx?|css)$/.test(f))) {
+    assert.doesNotMatch(fs.readFileSync(f, "utf8"), /noindex/i, `${path.relative(ROOT, f)} must not set noindex`);
+  }
+});
+
+test("share cards are large images and the app has a manifest and theme colour", () => {
+  assert.match(read("src/app/layout.tsx"), /card: "summary_large_image"/);
+  assert.match(read("src/lib/seo.ts"), /card: "summary_large_image"/);
+  assert.match(read("src/app/layout.tsx"), /themeColor/);
+  assert.ok(fs.existsSync(path.join(ROOT, "src/app/manifest.ts")));
+  assert.ok(fs.existsSync(path.join(ROOT, "src/app/opengraph-image.tsx")));
+});
+
+test("help pages carry the share image themselves (a page-level openGraph replaces the file-based one)", async () => {
+  const { helpMetadata } = await import("../src/lib/seo.ts");
+  const md = helpMetadata("/faq", "FAQ");
+  assert.match(md.openGraph.images[0].url, /^https:\/\/help\.preppa\.live\/opengraph-image\?v=\d+$/);
+  assert.equal(md.openGraph.images[0].width, 1200);
+  assert.deepEqual(md.twitter.images, [md.openGraph.images[0].url]);
+  assert.equal(md.twitter.card, "summary_large_image");
+});
+
+test("both hosts send the transport and sniffing headers", () => {
+  const s = read("next.config.ts");
+  for (const k of ["Strict-Transport-Security", "X-Content-Type-Options", "Referrer-Policy"]) assert.ok(s.includes(k), k);
+  const code = s.split(String.fromCharCode(10)).filter((l) => !l.trim().startsWith("//")).join(" ");
+  assert.doesNotMatch(code, /includeSubDomains|preload/, "app.preppa.live is a separate project");
+});
+
+test("the main registry matches the root pages on disk", () => {
+  const dir = path.join(ROOT, "src/app");
+  const skip = (f) => path.relative(dir, f).split(path.sep).some((seg) => seg === "help-site" || seg === "api");
+  const onDisk = walk(dir)
+    .filter((f) => path.basename(f) === "page.tsx" && !skip(f))
+    .map((f) => path.relative(dir, path.dirname(f)).split(path.sep).join("/"))
+    .map((rel) => (rel === "" ? "/" : `/${rel}`))
+    .sort();
+  assert.deepEqual(crawl.MAIN_PAGES.map((p) => p.path).sort(), onDisk);
+});
+
+test("middleware and crawl files share one host parser", () => {
+  assert.match(read("middleware.ts"), /siteForHost\(host\) === "help"/);
+  assert.equal(crawl.siteForHost("HELP.preppa.live."), "help");
+});
+
+test("robots and sitemap responses vary on Host", () => {
+  for (const r of ["src/app/robots.txt/route.ts", "src/app/sitemap.xml/route.ts"]) assert.match(read(r), /vary: "Host"/);
+});
