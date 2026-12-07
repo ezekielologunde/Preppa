@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { siteForHost } from "./src/lib/crawl";
 
 /** One Vercel project, two domains. help.preppa.live and preppa.live are the same
  * deployment; this just routes by hostname so we don't need a second Vercel project
@@ -9,7 +10,8 @@ import { NextRequest, NextResponse } from "next/server";
  * about the /help-site prefix at all. */
 export function middleware(req: NextRequest) {
   const host = req.headers.get("host") || "";
-  if (host === "help.preppa.live" || host.startsWith("help.localhost")) {
+  // siteForHost is the same host parser robots.txt and the sitemap use, so the three agree on case, port and trailing dot.
+  if (siteForHost(host) === "help" || host.toLowerCase().startsWith("help.localhost")) {
     const url = req.nextUrl.clone();
     url.pathname = url.pathname === "/" ? "/help-site" : `/help-site${url.pathname}`;
     return NextResponse.rewrite(url);

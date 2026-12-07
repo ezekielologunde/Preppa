@@ -7,6 +7,6 @@ export const dynamic = "force-dynamic";
 export function GET(req: Request) {
   const body = robotsTxt(siteForHost(req.headers.get("host")));
   return new Response(body, {
-    headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=0, s-maxage=3600" },
+    headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=0, s-maxage=600", vary: "Host" },
   });
 }

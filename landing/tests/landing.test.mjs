@@ -158,7 +158,8 @@ test("robots.txt is per host and never points at the other host", () => {
   assert.ok(!main.includes("help.preppa.live"));
   assert.ok(!help.replace("help.preppa.live", "").includes("preppa.live"));
   for (const body of [main, help]) {
-    assert.match(body, /^User-agent: \*\nAllow: \/\nDisallow: \/api\/$/m);
+    assert.match(body, /^User-agent: \*\nDisallow: \/api\/\nAllow: \/$/m);
+    assert.ok(body.indexOf("Disallow: /api/") < body.indexOf("Allow: /"), "Disallow first for first-match parsers");
     assert.ok(!/^Disallow: \/$/m.test(body.split("\n\n")[0]), "public hosts must not disallow everything for *");
   }
 });
@@ -167,7 +168,7 @@ test("robots.txt AI policy: search and user bots allowed, training bots blocked"
   const body = crawl.robotsTxt("main");
   const group = (ua) => body.split("\n\n").find((g) => g.startsWith(`User-agent: ${ua}\n`));
   for (const ua of ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"]) {
-    assert.match(group(ua) ?? "", /\nAllow: \//, `${ua} should be allowed`);
+    assert.match(group(ua) ?? "", /\nAllow: \/$/m, `${ua} should be allowed`);
   }
   for (const ua of ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "Bytespider"]) {
     assert.match(group(ua) ?? "", /\nDisallow: \/$/, `${ua} should be blocked`);
@@ -227,9 +228,9 @@ test("share cards are large images and the app has a manifest and theme colour",
 test("help pages carry the share image themselves (a page-level openGraph replaces the file-based one)", async () => {
   const { helpMetadata } = await import("../src/lib/seo.ts");
   const md = helpMetadata("/faq", "FAQ");
-  assert.equal(md.openGraph.images[0].url, "https://help.preppa.live/opengraph-image");
+  assert.match(md.openGraph.images[0].url, /^https:\/\/help\.preppa\.live\/opengraph-image\?v=\d+$/);
   assert.equal(md.openGraph.images[0].width, 1200);
-  assert.deepEqual(md.twitter.images, ["https://help.preppa.live/opengraph-image"]);
+  assert.deepEqual(md.twitter.images, [md.openGraph.images[0].url]);
   assert.equal(md.twitter.card, "summary_large_image");
 });
 
@@ -238,4 +239,24 @@ test("both hosts send the transport and sniffing headers", () => {
   for (const k of ["Strict-Transport-Security", "X-Content-Type-Options", "Referrer-Policy"]) assert.ok(s.includes(k), k);
   const code = s.split(String.fromCharCode(10)).filter((l) => !l.trim().startsWith("//")).join(" ");
   assert.doesNotMatch(code, /includeSubDomains|preload/, "app.preppa.live is a separate project");
+});
+
+test("the main registry matches the root pages on disk", () => {
+  const dir = path.join(ROOT, "src/app");
+  const skip = (f) => path.relative(dir, f).split(path.sep).some((seg) => seg === "help-site" || seg === "api");
+  const onDisk = walk(dir)
+    .filter((f) => path.basename(f) === "page.tsx" && !skip(f))
+    .map((f) => path.relative(dir, path.dirname(f)).split(path.sep).join("/"))
+    .map((rel) => (rel === "" ? "/" : `/${rel}`))
+    .sort();
+  assert.deepEqual(crawl.MAIN_PAGES.map((p) => p.path).sort(), onDisk);
+});
+
+test("middleware and crawl files share one host parser", () => {
+  assert.match(read("middleware.ts"), /siteForHost\(host\) === "help"/);
+  assert.equal(crawl.siteForHost("HELP.preppa.live."), "help");
+});
+
+test("robots and sitemap responses vary on Host", () => {
+  for (const r of ["src/app/robots.txt/route.ts", "src/app/sitemap.xml/route.ts"]) assert.match(read(r), /vary: "Host"/);
 });

@@ -5,7 +5,7 @@ export const HELP_URL = "https://help.preppa.live";
 
 /** The brand share card (src/app/opengraph-image.tsx). Spelled out because a page that sets its own
  * openGraph replaces the file-based image instead of inheriting it. */
-const HELP_SHARE_IMAGE = { url: `${HELP_URL}/opengraph-image`, width: 1200, height: 630, alt: "Preppa: know who made dinner." };
+const HELP_SHARE_IMAGE = { url: `${HELP_URL}/opengraph-image?v=1`, width: 1200, height: 630, alt: "Preppa: know who made dinner." };
 
 export const SITE_TITLE = "Preppa | Meal Prep, Local Cooks and Food Experiences";
 export const SITE_DESCRIPTION =

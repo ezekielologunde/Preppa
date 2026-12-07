@@ -87,8 +87,8 @@ const AI_TRAINING_AGENTS = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-
 export function robotsTxt(kind: SiteKind): string {
   if (kind === "other") return "User-agent: *\nDisallow: /\n";
   const lines: string[] = [];
-  lines.push("User-agent: *", "Allow: /", "Disallow: /api/", "");
-  for (const ua of AI_SEARCH_AND_USER_AGENTS) lines.push(`User-agent: ${ua}`, "Allow: /", "Disallow: /api/", "");
+  lines.push("User-agent: *", "Disallow: /api/", "Allow: /", "");
+  for (const ua of AI_SEARCH_AND_USER_AGENTS) lines.push(`User-agent: ${ua}`, "Disallow: /api/", "Allow: /", "");
   for (const ua of AI_TRAINING_AGENTS) lines.push(`User-agent: ${ua}`, "Disallow: /", "");
   lines.push(`Sitemap: ${pageUrl(kind, "/")}/sitemap.xml`);
   return `${lines.join("\n")}\n`;
