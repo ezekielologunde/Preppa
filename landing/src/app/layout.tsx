@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/seo";
@@ -27,10 +27,14 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#FF5A24",
 };
 
 const ORGANIZATION_JSON_LD = {
