@@ -167,7 +167,7 @@ test("robots.txt is per host and never points at the other host", () => {
 test("robots.txt AI policy: search and user bots allowed, training bots blocked", () => {
   const body = crawl.robotsTxt("main");
   const group = (ua) => body.split("\n\n").find((g) => g.startsWith(`User-agent: ${ua}\n`));
-  for (const ua of ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"]) {
+  for (const ua of ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "xAI-SearchBot", "GrokBot", "xAI-Grok", "Grok-DeepSearch"]) {
     assert.match(group(ua) ?? "", /\nAllow: \/$/m, `${ua} should be allowed`);
   }
   for (const ua of ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "Bytespider"]) {

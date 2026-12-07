@@ -79,6 +79,12 @@ const AI_SEARCH_AND_USER_AGENTS = [
   "Claude-User",
   "PerplexityBot",
   "Perplexity-User",
+  // xAI (Grok) publishes no official crawler page; these tokens come from third-party bot
+  // directories and may not be honoured. Listed so a compliant bot is allowed; server logs are the proof.
+  "xAI-SearchBot",
+  "GrokBot",
+  "xAI-Grok",
+  "Grok-DeepSearch",
 ] as const;
 const AI_TRAINING_AGENTS = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "Bytespider"] as const;
 
