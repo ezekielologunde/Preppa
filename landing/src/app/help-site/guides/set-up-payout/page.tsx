@@ -37,10 +37,15 @@ export default function Page() {
 
       <h2>Getting paid</h2>
       <p>
-        You&rsquo;re credited the full price of what you sell — Preppa&rsquo;s service fee is
-        charged to the buyer, not deducted from your payout — plus 100% of any tips. Cash out
-        your available balance to your bank anytime from My Hub → Earnings.
+        You&rsquo;re credited the price of what you sell, plus any tips. Preppa&rsquo;s service fee is
+        charged to the buyer, not to you.
       </p>
+      <p>
+        A card processing fee comes out of your earnings. The standard rate is 2.9% + 30&cent; of the
+        order total, which includes the buyer&rsquo;s service fee and any tip. A booking paid as a
+        deposit and a balance has the fee on each payment.
+      </p>
+      <p>Cash out your available balance to your bank anytime from My Hub → Earnings.</p>
     </article>
   );
 }
