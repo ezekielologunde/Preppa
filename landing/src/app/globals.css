@@ -254,6 +254,7 @@ button:focus-visible,
 #offer-2:checked ~ .lh-panels > :nth-child(3),
 #offer-3:checked ~ .lh-panels > :nth-child(4) { display: grid; }
 .lh-panel { display: none; }
+.lh-panels { overflow-x: clip; }
 #offer-0:checked ~ .lh-tabs > :nth-child(1),
 #offer-1:checked ~ .lh-tabs > :nth-child(2),
 #offer-2:checked ~ .lh-tabs > :nth-child(3),
@@ -267,7 +268,7 @@ button:focus-visible,
 
 /* ---- How it works: cards that stack, and the story that lights up ---- */
 .lh-step + .lh-step { margin-top: 2rem; }
-@media (min-height: 640px) {
+@media (min-width: 48rem) and (min-height: 640px) {
   .lh-step { position: sticky; top: calc(1.5rem + var(--i) * 1.75rem); }
   .lh-step + .lh-step { margin-top: 18svh; }
 }
@@ -280,4 +281,7 @@ button:focus-visible,
   }
 }
 @keyframes lhShrink { to { transform: scale(calc(1 - (2 - var(--i)) * 0.045)); } }
-@keyframes lhLit { from { opacity: .2; } to { opacity: 1; } }
+@keyframes lhLit { from { opacity: .5; } to { opacity: 1; } }
+
+/* Keep a keyboard-focused control above the following join bar. */
+html { scroll-padding-bottom: 6rem; }
