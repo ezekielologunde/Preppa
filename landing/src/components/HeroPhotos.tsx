@@ -56,9 +56,7 @@ export function HeroPhotos() {
         style={{ x: mainX, y: mainY, rotateX: mainRotX, rotateY: mainRotY, transformStyle: "preserve-3d" }}
       >
         <div className="lh-photo lh-float aspect-[4/5]">
-          <img className="lh-kenburns" src="/hero-meal.jpg" width={880} height={1100} fetchPriority="high" decoding="async" alt="Meal-prep boxes with kale, egg, avocado and roasted vegetables" />
-          <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(to top, #180B05, rgba(24,11,5,.08) 55%, transparent)" }} />
-          <span className="absolute bottom-3 left-4 text-[11px] font-semibold" style={{ color: "rgba(255,243,228,.72)" }}>Sample photo</span>
+          <img className="lh-kenburns" src="/hero-meal.jpg" width={880} height={1100} fetchPriority="high" decoding="async" alt="A golden roast chicken in gravy with sides on a home table" />
         </div>
       </motion.div>
 
@@ -72,7 +70,7 @@ export function HeroPhotos() {
             {/* The tile is hidden below the sm breakpoint (40rem), so phones get a blank pixel and never fetch the photo. */}
             <picture className="block h-full">
               <source media="(min-width: 40rem)" srcSet="/hero-curry.jpg" />
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Chickpea curry with rice and avocado in a meal-prep box" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="A bowl of chickpea curry with rice and herbs" />
             </picture>
           </div>
         </div>

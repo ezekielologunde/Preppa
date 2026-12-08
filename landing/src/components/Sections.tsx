@@ -7,15 +7,69 @@ const BOX = "w-full mx-auto max-w-[1180px] xl:max-w-[1320px] min-[1680px]:max-w-
 
 // Every step must be true of the shipped app. No counts, ratings or delivery-time promises.
 const STEPS = [
-  { icon: "search", title: "Find a cook", body: "Browse cooks near you and see who is behind every meal before you order." },
+  { icon: "search", title: "Find a cook", body: "You’ll browse cooks near you and see who is behind every meal." },
   { icon: "bag", title: "Order what you like", body: "You’ll pick a meal or a weekly plan and pay in the app." },
-  { icon: "pin", title: "Pick up or get it delivered", body: "Pickup or delivery, depending on the cook." },
+  { icon: "pin", title: "Pick up or get it delivered", body: "Pickup or delivery, as each cook chooses." },
+] as const;
+
+// Taken from the in-app cook application and payment code. Update here if either changes.
+const COOK_GETS = [
+  "Build your own menu and set your prices",
+  "Choose pickup, delivery or both",
+  "Pack and deliver your way, and price that work in",
+  "Offer single meals, weekly plans, experiences and custom quotes",
+  "Payouts to your bank through Stripe",
+] as const;
+
+const COOK_NEEDS = [
+  "A food-handler certificate number",
+  "Photos of your fridge and cooking area, to sell food from your kitchen",
+  "ID and bank check through Stripe before you go live",
+  "Any permits your area requires for home-cooked food",
+] as const;
+
+// Stock photography: never give these a cook name, price or order button.
+const DISHES = [
+  { src: "/home/jollof.jpg", alt: "Jollof rice with grilled chicken and peppers" },
+  { src: "/home/spaghetti.jpg", alt: "A fork twirling spaghetti in tomato sauce" },
+  { src: "/home/tacos.jpg", alt: "Crisp birria tacos with lime" },
+  { src: "/home/stirring.jpg", alt: "A man in an apron seasoning a pan at home" },
+] as const;
+
+const KITCHEN = [
+  { src: "/home/cooking.jpg", alt: "A woman chopping potatoes in her kitchen" },
+  { src: "/home/packing.jpg", alt: "Hands filling meal containers" },
+  { src: "/home/handover.jpg", alt: "A food box being handed over at a front door" },
 ] as const;
 
 /** Below the hero: how it works, an invitation to cook, and the area notify form. */
 export function Sections() {
   return (
     <>
+      <section id="story" className="scroll-mt-4 pt-16 md:pt-24">
+        <div className={BOX}>
+          <div className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
+            <div>
+              <h2 className="lh-title text-[clamp(30px,6vw,52px)]">Dinner from a neighbor&rsquo;s kitchen.</h2>
+              <p className="lh-sub mt-5 text-[17px] leading-relaxed md:text-[19px]">
+                Preppa brings together people who love to cook and people who want a real, home-cooked meal.
+                There is no central kitchen. Each cook runs their own: their recipes, their menu, their prices.
+              </p>
+            </div>
+            <div className="lh-photo aspect-[4/3]">
+              <img src="/home/table.jpg" width={1200} height={900} loading="lazy" decoding="async" alt="Friends raising glasses over a shared dinner" />
+            </div>
+          </div>
+          <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-14 md:grid-cols-4 md:gap-6">
+            {DISHES.map((d) => (
+              <li key={d.src} className="lh-photo aspect-[4/5]">
+                <img src={d.src} width={720} height={900} loading="lazy" decoding="async" alt={d.alt} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section id="how" className="scroll-mt-4 py-16 md:py-24">
         <div className={BOX}>
           <h2 className="lh-title text-[clamp(28px,6vw,48px)]">How Preppa works</h2>
@@ -34,18 +88,50 @@ export function Sections() {
         </div>
       </section>
 
-      <section className="pb-16 md:pb-24">
+      <section id="cook" className="scroll-mt-4 pb-16 md:pb-24">
         <div className={BOX}>
-          <div className="rounded-[2rem] bg-ink px-6 py-10 text-cream md:flex md:items-center md:justify-between md:gap-10 md:px-12 md:py-14">
+          <div className="rounded-[2rem] bg-ink px-6 py-10 text-cream md:px-12 md:py-14">
             <div className="max-w-[36rem]">
-              <h2 className="lh-title !text-cream text-[clamp(26px,5.5vw,42px)]">Love to cook? Sell on Preppa.</h2>
+              <h2 className="lh-title !text-cream text-[clamp(26px,5.5vw,42px)]">Your kitchen. Your rules.</h2>
               <p className="mt-3 text-[16px] leading-relaxed text-cream/80">
-                Apply to open your kitchen. Every cook is reviewed before they go live.
+                Love to cook? Run your own food business on Preppa: your menu, your prices, your packaging, your delivery.
+                Apply now to be one of the first kitchens. Every cook is reviewed before they go live.
               </p>
             </div>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-3 md:gap-5">
+              {KITCHEN.map((k) => (
+                <li key={k.src} className="lh-photo aspect-[4/3]">
+                  <img src={k.src} width={900} height={675} loading="lazy" decoding="async" alt={k.alt} />
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10 grid gap-8 md:grid-cols-2 md:gap-10">
+              {[
+                { title: "What you get", items: COOK_GETS },
+                { title: "What you’ll need", items: COOK_NEEDS },
+              ].map((list) => (
+                <div key={list.title}>
+                  <h3 className="text-[12px] font-bold uppercase tracking-[0.14em] text-cream/70">{list.title}</h3>
+                  <ul className="mt-4 space-y-3">
+                    {list.items.map((item) => (
+                      <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-cream">
+                        <span aria-hidden="true" className="lh-accent mt-0.5 shrink-0">
+                          <Icon name="check" size={18} />
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 max-w-[40rem] text-[14px] leading-relaxed text-cream/70">
+              Preppa&rsquo;s service fee is paid by the buyer. Card processing, 2.9% + 30&cent; of the order total,
+              comes out of your earnings.
+            </p>
             <a
               href={APP}
-              className="mt-6 inline-flex h-14 w-full items-center justify-center rounded-xl bg-orange px-8 text-base font-bold text-white transition-all hover:-translate-y-0.5 md:mt-0 md:w-auto md:shrink-0"
+              className="mt-6 inline-flex h-14 w-full items-center justify-center rounded-xl bg-orange px-8 text-base font-bold text-white transition-all hover:-translate-y-0.5 md:w-auto"
             >
               Apply to cook
             </a>
