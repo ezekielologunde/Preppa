@@ -25,7 +25,7 @@ export function HelpShell({ children }: { children: ReactNode }) {
 
       <div className="border-b border-line bg-card">
         <p className="max-w-[1280px] mx-auto px-6 py-2.5 text-[13px] font-semibold text-ink-2">
-          Preppa hasn&rsquo;t launched yet and ordering isn&rsquo;t open. These guides describe how it will work.
+          These guides describe how Preppa will work. Join early access at preppa.live.
         </p>
       </div>
 

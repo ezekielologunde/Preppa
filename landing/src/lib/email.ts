@@ -52,7 +52,7 @@ const SHELL = (bodyHtml: string) => `<!doctype html><html><body style="margin:0;
 <tr><td style="padding-bottom:20px"><span style="display:inline-block;background:#F26B1D;color:#fff;font-weight:800;font-size:15px;letter-spacing:-.02em;border-radius:8px;padding:8px 12px">preppa</span></td></tr>
 ${bodyHtml}
 <tr><td style="padding-top:28px;border-top:1px solid #ECDAC6;color:#7A6250;font-size:12px;line-height:1.6">
-Preppa · Home-cooked food, launching soon.<br>
+Preppa · Home-cooked food, neighborhood by neighborhood.<br>
 Questions? <a href="mailto:support@preppa.live" style="color:#B23A0E">support@preppa.live</a> · <a href="https://help.preppa.live" style="color:#B23A0E">Help Center</a>
 </td></tr>
 </table></td></tr></table></body></html>`;
@@ -63,18 +63,18 @@ export function waitlistConfirmationEmail() {
   const subject = "You're on the Preppa waitlist";
   const html = SHELL(`
 <tr><td><h1 style="margin:0 0 12px;font-size:24px;line-height:1.2;color:#201108">You're on the list.</h1>
-<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#4A3324">Thanks for signing up. Preppa is a new marketplace for homemade food from cooks in your neighborhood: weekly meal prep, meal plans, catering, and food experiences. We haven't launched yet, so ordering isn't open. We'll email you when Preppa opens near you.</p>
+<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#4A3324">Thanks for signing up. Preppa is a new marketplace for homemade food from cooks in your neighborhood: weekly meal prep, meal plans, catering, and food experiences. You have early access: we'll email you when you can order near you.</p>
 <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#4A3324">Curious how it works while you wait?</p>
 <p style="margin:0"><a href="https://help.preppa.live" style="display:inline-block;background:#F26B1D;color:#fff;font-weight:700;font-size:14px;text-decoration:none;border-radius:10px;padding:12px 18px">Explore the Help Center</a></p>
 </td></tr>`);
   const text = `You're on the Preppa waitlist.
 
-Thanks for signing up. Preppa is a new marketplace for homemade food from cooks in your neighborhood: weekly meal prep, meal plans, catering, and food experiences. We haven't launched yet, so ordering isn't open. We'll email you when Preppa opens near you.
+Thanks for signing up. Preppa is a new marketplace for homemade food from cooks in your neighborhood: weekly meal prep, meal plans, catering, and food experiences. You have early access: we'll email you when you can order near you.
 
 How it works: https://help.preppa.live
 Questions: support@preppa.live
 
-Preppa · Home-cooked food, launching soon.`;
+Preppa · Home-cooked food, neighborhood by neighborhood.`;
   return { subject, html, text };
 }
 

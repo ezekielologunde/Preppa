@@ -68,7 +68,7 @@ export default function TrainingPage() {
       </div>
 
       <p className="mt-3 text-[12.5px] text-ink-soft">
-        The screens in this video show sample data. Preppa is launching soon &mdash; get on the list at{" "}
+        The screens in this video show sample data. Join early access at{" "}
         <a href="https://preppa.live" className="underline hover:text-ink">preppa.live</a>.
       </p>
 
@@ -139,7 +139,7 @@ export default function TrainingPage() {
           </ol>
 
           <p>
-            <b>Outro.</b> Launching soon at preppa.live. Questions? support@preppa.live.
+            <b>Outro.</b> Early access at preppa.live. Questions? support@preppa.live.
           </p>
         </div>
       </details>
