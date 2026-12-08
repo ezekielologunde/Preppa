@@ -46,6 +46,10 @@ export default function Page() {
         deposit and a balance has the fee on each payment.
       </p>
       <p>Cash out your available balance to your bank anytime from My Hub → Earnings.</p>
+      <p>
+        You can also turn on <b>Automatic weekly payouts</b> there. Balances of $20 or more are then
+        sent to your bank every week, and you can still cash out yourself.
+      </p>
     </article>
   );
 }

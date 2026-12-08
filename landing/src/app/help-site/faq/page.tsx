@@ -68,7 +68,7 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "When is Preppa available in my city?",
-    a: "We’re onboarding cooks in new areas over time. Join the waitlist at preppa.live and we’ll let you know the moment Preppa is live near you.",
+    a: "We’re bringing cooks on area by area. Join early access at preppa.live and we’ll email you when there’s news for your city.",
   },
 ];
 

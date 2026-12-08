@@ -30,10 +30,20 @@ export default function Page() {
       <p>Give your dish a name, a short description that tells its story, and set:</p>
       <ul>
         <li>Price and how many it serves</li>
+        <li>Ingredients (required)</li>
+        <li>Allergens: select every major allergen that applies</li>
         <li>Category (e.g. Comfort, Pasta, Healthy)</li>
         <li>Dietary tags — vegetarian, gluten-free, halal, dairy-free, nut-free</li>
         <li>How many you can make that day</li>
       </ul>
+      <p>
+        Before you can publish, confirm that you reviewed the full recipe and disclosed every
+        applicable major allergen. See the{" "}
+        <a href="/legal/allergen-policy" className="underline">
+          Allergen Policy
+        </a>
+        .
+      </p>
 
       <h2>3. Publish</h2>
       <p>
