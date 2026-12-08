@@ -51,16 +51,16 @@ export function Hero() {
             </h1>
 
             <p className="lh-sub lh-rise mt-6 max-w-[34rem] text-[16px] md:text-[19px] leading-relaxed font-medium" style={{ animationDelay: "0.06s" }}>
-              Preppa is open for sign-up. Create your account and apply to cook, or join early access
-              with your email.
+              Preppa is a marketplace for home cooks. They build their own menus and set their own prices,
+              and you see who made your food.
             </p>
 
             <div className="lh-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "0.12s" }}>
-              <a href={APP} className="inline-flex h-14 w-full sm:w-auto items-center justify-center rounded-xl bg-orange px-8 text-base font-bold text-white shadow-[0_10px_26px_rgba(242,107,29,.32)] transition-all hover:-translate-y-0.5">
-                Sign up free
+              <a href="#notify" className="inline-flex h-14 w-full sm:w-auto items-center justify-center rounded-xl bg-orange px-8 text-base font-bold text-white shadow-[0_10px_26px_rgba(242,107,29,.32)] transition-all hover:-translate-y-0.5">
+                Join early access
               </a>
-              <a href="#how" className="inline-flex h-14 w-full sm:w-auto items-center justify-center rounded-xl border-2 border-line-2 px-6 text-base font-bold text-ink transition-colors hover:border-ink">
-                How it works
+              <a href="#cook" className="inline-flex h-14 w-full sm:w-auto items-center justify-center rounded-xl border-2 border-line-2 px-6 text-base font-bold text-ink transition-colors hover:border-ink">
+                Apply to cook
               </a>
             </div>
 
