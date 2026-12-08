@@ -38,8 +38,6 @@ const OFFERS = [
   { title: "Made to order", body: "Ask for something special and get a quote.", src: "/home/tacos.jpg", alt: "Crisp birria tacos with lime" },
 ] as const;
 
-const RIBBON = ["Home cooked", "Made by neighbors", "Their recipes", "Their prices"] as const;
-
 const FAQS = [
   { q: "Who cooks the food?", a: "Home cooks who run their own kitchens. Every cook is reviewed before they go live." },
   { q: "Is it pickup or delivery?", a: "Each cook chooses pickup, delivery or both." },
@@ -58,17 +56,6 @@ const KITCHEN = [
 export function Sections() {
   return (
     <>
-      <div aria-hidden="true" className="overflow-x-clip bg-ink py-5 text-cream md:py-7">
-        <div className="lh-ribbon flex w-max items-center gap-8 whitespace-nowrap md:gap-12">
-          {[...RIBBON, ...RIBBON, ...RIBBON].map((word, i) => (
-            <span key={i} className="flex items-center gap-8 text-[clamp(26px,5vw,52px)] font-extrabold tracking-tight md:gap-12">
-              {word}
-              <span className="h-3 w-3 rounded-full bg-orange" />
-            </span>
-          ))}
-        </div>
-      </div>
-
       <section id="how" className="scroll-mt-4 py-16 md:py-24">
         <div className={BOX}>
           <h2 className="lh-title text-[clamp(28px,6vw,48px)]">How Preppa works</h2>
