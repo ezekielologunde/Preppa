@@ -11,7 +11,7 @@ const BOX = "w-full mx-auto max-w-[1180px] xl:max-w-[1320px] min-[1680px]:max-w-
 // Every chip must be true today. No cook counts, ratings or live supply are claimed.
 const TRUST = [
   { icon: "spark", label: "Cooks now applying" },
-  { icon: "users", label: "One neighborhood at a time" },
+  { icon: "users", label: "Neighborhood by neighborhood" },
   { icon: "check", label: "Cooks apply and are reviewed" },
 ] as const;
 
