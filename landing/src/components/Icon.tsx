@@ -53,7 +53,7 @@ export function Icon({
 }) {
   const d = PATHS[name] || [];
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true" focusable="false">
       {d.map((p, i) => (
         <path
           key={i}

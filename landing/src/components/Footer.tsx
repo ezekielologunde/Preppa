@@ -5,7 +5,7 @@ const FOOTER_LINK = "inline-flex min-h-11 min-w-11 items-center justify-center t
 export function Footer() {
   return (
     <footer className="border-t" style={{ borderColor: "var(--line)" }}>
-      <div className={`${BOX} py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-[12px]`} style={{ color: "var(--ink-soft)" }}>
+      <div className={`${BOX} py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-sm`} style={{ color: "var(--ink-soft)" }}>
         <p>© 2026 Preppa</p>
         <nav className="flex flex-wrap items-center gap-x-3 font-semibold">
           <a href={HELP} className={FOOTER_LINK}>Help</a>

@@ -28,14 +28,15 @@ export function Hero() {
           <LogoMark size={38} /> preppa
         </a>
         <div className="flex items-center gap-3">
-          <a href={HELP} className="hidden sm:inline-flex h-11 px-4 items-center rounded-full text-[13px] font-bold text-ink transition-opacity hover:opacity-80">
+          <a href={HELP} className="hidden sm:inline-flex h-11 px-4 items-center rounded-full text-sm font-bold text-ink transition-opacity hover:opacity-80">
             Learn
           </a>
-          <a href={APP} className="inline-flex h-11 px-2 items-center text-[13px] font-bold text-ink underline underline-offset-4 transition-opacity hover:opacity-70">
+          <a href={APP} className="inline-flex h-11 px-2 items-center text-sm font-bold text-ink underline underline-offset-4 transition-opacity hover:opacity-70">
             Log in
           </a>
-          <a href={APP} className="inline-flex h-11 px-5 items-center rounded-full bg-orange text-[13px] font-bold text-white shadow-[0_8px_22px_rgba(242,107,29,.32)] transition-opacity hover:opacity-90">
-            Sign up
+          <a href="#notify" className="inline-flex h-11 px-5 items-center rounded-full bg-[#C2410C] text-sm font-bold text-white shadow-[0_8px_22px_rgba(242,107,29,.32)] transition-opacity hover:opacity-90">
+            <span className="hidden min-[400px]:inline">Join early access</span>
+            <span className="min-[400px]:hidden">Join</span>
           </a>
         </div>
       </header>
@@ -56,11 +57,11 @@ export function Hero() {
             </p>
 
             <div className="lh-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "0.12s" }}>
-              <a href="#notify" className="inline-flex h-14 w-full sm:w-auto items-center justify-center rounded-xl bg-orange px-8 text-base font-bold text-white shadow-[0_10px_26px_rgba(242,107,29,.32)] transition-all hover:-translate-y-0.5">
+              <a href="#notify" className="inline-flex h-14 w-full sm:w-auto items-center justify-center rounded-xl bg-[#C2410C] px-8 text-base font-bold text-white shadow-[0_10px_26px_rgba(242,107,29,.32)] transition-all hover:-translate-y-0.5">
                 Join early access
               </a>
-              <a href="#cook" className="inline-flex h-14 w-full sm:w-auto items-center justify-center rounded-xl border-2 border-line-2 px-6 text-base font-bold text-ink transition-colors hover:border-ink">
-                Apply to cook
+              <a href="#cook" className="inline-flex h-14 w-full sm:w-auto items-center justify-center rounded-xl border-2 border-ink/55 px-6 text-base font-bold text-ink transition-colors hover:border-ink">
+                Cook with Preppa
               </a>
             </div>
 
@@ -75,8 +76,17 @@ export function Hero() {
           </div>
 
           {/* Right — interactive photographic composition (parallax + float + Ken Burns) */}
-          <div className="lh-rise" style={{ animationDelay: "0.1s" }}>
+          <div className="lh-rise relative" style={{ animationDelay: "0.1s" }}>
             <HeroPhotos />
+            {/* Round kitchen stamp: turns as the page is scrolled. Decoration only. */}
+            <svg aria-hidden="true" viewBox="0 0 120 120" className="lh-stamp pointer-events-none absolute -left-3 -top-6 z-10 h-24 w-24 md:-left-10 md:-top-10 md:h-32 md:w-32">
+              <circle cx="60" cy="60" r="59" fill="#1E1208" />
+              <path id="stamp-ring" d="M60 16a44 44 0 1 1-0.1 0" fill="none" />
+              <text fill="#FFEDE4" fontSize="12.5" fontWeight="800">
+                <textPath href="#stamp-ring" textLength="272" lengthAdjust="spacing">Home cooked • by neighbors •</textPath>
+              </text>
+              <circle cx="60" cy="60" r="13" fill="#FF5A24" />
+            </svg>
           </div>
         </div>
       </div>

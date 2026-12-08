@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { Sections } from "@/components/Sections";
+import { JoinBar } from "@/components/JoinBar";
 import { Footer } from "@/components/Footer";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/seo";
 
@@ -21,6 +22,7 @@ export default function Home() {
       <Hero />
       <Sections />
       <Footer />
+      <JoinBar />
     </main>
   );
 }
