@@ -225,16 +225,12 @@ button:focus-visible,
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .lh-reveal { animation: lhReveal linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-    .lh-fill { transform-origin: left; animation: lhFill linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
   }
 }
 @keyframes lhReveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-@keyframes lhFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* ---- Food-service layer: slow, scroll-led motion. Without support or with reduced motion the page is simply still. ---- */
-.lh-card .lh-photo { transition: translate .5s var(--ease-out), box-shadow .5s var(--ease-out); }
-.lh-card:hover .lh-photo { translate: 0 -8px; box-shadow: 0 38px 76px rgba(150,60,20,.28); }
 /* clip, not hidden: a hidden box becomes its own scroller and the photo drift would never advance. */
 .lh-photo.lh-drift { overflow: clip; }
 .lh-plus { color: var(--orange-deep); transition: rotate .35s var(--ease-out); }
@@ -242,7 +238,7 @@ button:focus-visible,
 .lh-faq { interpolate-size: allow-keywords; }
 .lh-faq::details-content { height: 0; overflow: clip; transition: height .4s var(--ease-out), content-visibility .4s allow-discrete; }
 .lh-faq[open]::details-content { height: auto; }
-@media (prefers-reduced-motion: reduce) { .lh-card .lh-photo, .lh-plus, .lh-faq::details-content { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .lh-plus, .lh-faq::details-content { transition: none; } }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .lh-drift img { animation: lhDrift linear both; animation-timeline: view(); animation-range: cover; }
@@ -251,3 +247,37 @@ button:focus-visible,
 }
 @keyframes lhDrift { from { transform: scale(1.14) translateY(-5%); } to { transform: scale(1.14) translateY(5%); } }
 @keyframes lhStamp { to { rotate: 320deg; } }
+
+/* ---- Offer picker: radio tabs, no script ---- */
+#offer-0:checked ~ .lh-panels > :nth-child(1),
+#offer-1:checked ~ .lh-panels > :nth-child(2),
+#offer-2:checked ~ .lh-panels > :nth-child(3),
+#offer-3:checked ~ .lh-panels > :nth-child(4) { display: grid; }
+.lh-panel { display: none; }
+#offer-0:checked ~ .lh-tabs > :nth-child(1),
+#offer-1:checked ~ .lh-tabs > :nth-child(2),
+#offer-2:checked ~ .lh-tabs > :nth-child(3),
+#offer-3:checked ~ .lh-tabs > :nth-child(4) { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+#offer-0:focus-visible ~ .lh-tabs > :nth-child(1),
+#offer-1:focus-visible ~ .lh-tabs > :nth-child(2),
+#offer-2:focus-visible ~ .lh-tabs > :nth-child(3),
+#offer-3:focus-visible ~ .lh-tabs > :nth-child(4) { outline: 3px solid var(--orange); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .lh-panel { animation: lhSwap .5s var(--ease-out); } }
+@keyframes lhSwap { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+
+/* ---- How it works: cards that stack, and the story that lights up ---- */
+.lh-step + .lh-step { margin-top: 2rem; }
+@media (min-height: 640px) {
+  .lh-step { position: sticky; top: calc(1.5rem + var(--i) * 1.75rem); }
+  .lh-step + .lh-step { margin-top: 18svh; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .lh-stack { view-timeline: --stack block; }
+    .lh-step-card { transform-origin: top; animation: lhShrink linear both; animation-timeline: --stack; animation-range: contain 0% contain 100%; }
+    .lh-lit { view-timeline: --lit block; }
+    .lh-lit span { animation: lhLit linear both; animation-timeline: --lit; }
+  }
+}
+@keyframes lhShrink { to { transform: scale(calc(1 - (2 - var(--i)) * 0.045)); } }
+@keyframes lhLit { from { opacity: .2; } to { opacity: 1; } }

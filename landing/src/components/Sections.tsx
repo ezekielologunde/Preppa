@@ -7,10 +7,22 @@ const BOX = "w-full mx-auto max-w-[1180px] xl:max-w-[1320px] min-[1680px]:max-w-
 
 // Every step must be true of the shipped app. No counts, ratings or delivery-time promises.
 const STEPS = [
-  { icon: "search", title: "Find a cook", body: "You’ll browse cooks near you and see who is behind every meal." },
-  { icon: "bag", title: "Order what you like", body: "You’ll pick a meal or a weekly plan and pay in the app." },
-  { icon: "pin", title: "Pick up or get it delivered", body: "Pickup or delivery, as each cook chooses." },
+  { title: "Find a cook", body: "You’ll browse cooks near you and see who is behind every meal.", src: "/home/cooking.jpg", alt: "A woman chopping potatoes in her kitchen" },
+  { title: "Order what you like", body: "You’ll pick a meal or a weekly plan and pay in the app.", src: "/home/packing.jpg", alt: "Hands filling meal containers" },
+  { title: "Pick up or get it delivered", body: "Pickup or delivery, as each cook chooses.", src: "/home/handover.jpg", alt: "A food box being handed over at a front door" },
 ] as const;
+
+// Stock photography: never give these a cook name, price or order button.
+// The four kinds of offer exist in the shipped app.
+const OFFERS = [
+  { title: "Single meals", body: "One dish, made by one cook. You’ll choose it and pay in the app.", src: "/home/jollof.jpg", alt: "Jollof rice with grilled chicken and peppers" },
+  { title: "Weekly plans", body: "A cook’s food, week after week, so dinner is not a new decision every night.", src: "/home/spaghetti.jpg", alt: "A fork twirling spaghetti in tomato sauce" },
+  { title: "Dining experiences", body: "A shared table, hosted by a cook. You’ll book your place.", src: "/home/table.jpg", alt: "Friends raising glasses over a shared dinner" },
+  { title: "Made to order", body: "Ask a cook for something special. You’ll get a quote before you decide.", src: "/home/tacos.jpg", alt: "Crisp birria tacos with lime" },
+] as const;
+
+const STORY =
+  "Preppa brings together people who love to cook and people who want a real, home-cooked meal. There is no central kitchen. Each cook runs their own: their recipes, their menu, their prices.";
 
 // Taken from the in-app cook application and payment code. Update here if either changes.
 const COOK_GETS = [
@@ -29,15 +41,6 @@ const COOK_NEEDS = [
   "Any permits your area requires for home-cooked food",
 ] as const;
 
-// Stock photography: never give these a cook name, price or order button.
-// The four kinds of offer exist in the shipped app.
-const OFFERS = [
-  { title: "Single meals", body: "One dish, made by one cook.", src: "/home/jollof.jpg", alt: "Jollof rice with grilled chicken and peppers" },
-  { title: "Weekly plans", body: "A cook’s food, week after week.", src: "/home/spaghetti.jpg", alt: "A fork twirling spaghetti in tomato sauce" },
-  { title: "Dining experiences", body: "A shared table, hosted by a cook.", src: "/home/table.jpg", alt: "Friends raising glasses over a shared dinner" },
-  { title: "Made to order", body: "Ask for something special and get a quote.", src: "/home/tacos.jpg", alt: "Crisp birria tacos with lime" },
-] as const;
-
 const FAQS = [
   { q: "Who cooks the food?", a: "Home cooks who run their own kitchens. Every cook is reviewed before they go live." },
   { q: "Is it pickup or delivery?", a: "Each cook chooses pickup, delivery or both." },
@@ -46,88 +49,97 @@ const FAQS = [
   { q: "Will Preppa come to my area?", a: "Join early access and we’ll keep you posted as Preppa reaches your neighborhood." },
 ] as const;
 
-const KITCHEN = [
-  { src: "/home/cooking.jpg", alt: "A woman chopping potatoes in her kitchen" },
-  { src: "/home/packing.jpg", alt: "Hands filling meal containers" },
-  { src: "/home/handover.jpg", alt: "A food box being handed over at a front door" },
-] as const;
-
-/** Below the hero: how it works, an invitation to cook, and the area notify form. */
+/** Below the hero: how it works, the story, what cooks can offer, cooking, questions and early access. */
 export function Sections() {
+  const words = STORY.split(" ");
   return (
     <>
       <section id="how" className="scroll-mt-4 py-16 md:py-24">
         <div className={BOX}>
-          <h2 className="lh-title text-[clamp(28px,6vw,48px)]">How Preppa works</h2>
-          <div aria-hidden="true" className="lh-fill mt-8 hidden h-1 rounded-full bg-orange md:block" />
-          <ol className="mt-10 grid gap-4 md:mt-6 md:grid-cols-3 md:gap-6">
+          <h2 className="lh-title text-center text-[clamp(36px,8vw,88px)]">How Preppa works</h2>
+          <ol className="lh-stack mx-auto mt-10 max-w-[60rem] md:mt-14">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="lh-reveal rounded-3xl border border-line bg-card p-6" style={{ animationRange: `entry ${i * 15}% entry ${60 + i * 20}%` }}>
-                <span className="lh-accent inline-flex h-11 w-11 items-center justify-center rounded-full bg-orange-soft">
-                  <Icon name={s.icon} size={22} />
-                </span>
-                <p className="mt-4 text-sm font-bold uppercase tracking-[0.14em] text-ink-soft">Step {i + 1}</p>
-                <h3 className="mt-1 text-xl font-extrabold tracking-tight text-ink">{s.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{s.body}</p>
+              <li key={s.title} className="lh-step" style={{ "--i": i } as React.CSSProperties}>
+                <div className="lh-step-card grid overflow-hidden rounded-[2rem] border-2 border-line-2 bg-card md:h-[24rem] md:grid-cols-2">
+                  <div className="order-2 flex flex-col justify-center p-6 md:order-1 md:p-10">
+                    <span aria-hidden="true" className="lh-accent text-[clamp(52px,9vw,104px)] font-extrabold leading-none tracking-tight">{i + 1}</span>
+                    <h3 className="lh-title mt-3 text-[clamp(24px,3.4vw,38px)]">{s.title}</h3>
+                    <p className="mt-3 text-[17px] leading-relaxed text-ink-2">{s.body}</p>
+                  </div>
+                  <div className="order-1 aspect-[4/3] md:order-2 md:aspect-auto md:h-full">
+                    <img className="h-full w-full object-cover" src={s.src} width={900} height={675} loading="lazy" decoding="async" alt={s.alt} />
+                  </div>
+                </div>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section id="story" className="scroll-mt-4 pb-16 md:pb-24">
-        <div className={BOX}>
-          <div className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
-            <div>
-              <h2 className="lh-title text-[clamp(30px,6vw,52px)]">Dinner from a neighbor&rsquo;s kitchen.</h2>
-              <p className="lh-sub mt-5 text-[17px] leading-relaxed md:text-[19px]">
-                Preppa brings together people who love to cook and people who want a real, home-cooked meal.
-                There is no central kitchen. Each cook runs their own: their recipes, their menu, their prices.
-              </p>
-            </div>
-            <div className="lh-photo lh-drift aspect-[4/3]">
-              <img src="/home/stirring.jpg" width={1200} height={900} loading="lazy" decoding="async" alt="A man in an apron seasoning a pan at home" />
-            </div>
-          </div>
+      <section id="story" className="scroll-mt-4 py-12 md:py-24">
+        <div className={`${BOX} text-center`}>
+          <h2 className="lh-title text-[clamp(32px,6.5vw,68px)]">Dinner from a neighbor&rsquo;s kitchen.</h2>
+          <p className="lh-lit mx-auto mt-8 max-w-[46rem] text-[clamp(22px,3.2vw,34px)] font-bold leading-snug text-ink">
+            {words.map((word, i) => (
+              <span key={i} style={{ animationRange: `cover ${14 + (i / words.length) * 30}% cover ${20 + (i / words.length) * 30}%` }}>
+                {word}{" "}
+              </span>
+            ))}
+          </p>
         </div>
       </section>
 
-      <section id="offers" className="scroll-mt-4 pb-16 md:pb-24">
+      <section id="offers" className="scroll-mt-4 py-16 md:py-24">
         <div className={BOX}>
-          <h2 className="lh-title text-[clamp(28px,6vw,48px)]">What cooks can offer</h2>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          <h2 className="lh-title text-center text-[clamp(32px,6.5vw,68px)]">What cooks can offer</h2>
+          {/* Radio tabs: they work without scripts and with the arrow keys. */}
+          <fieldset className="lh-pick mt-8 min-w-0">
+            <legend className="sr-only">Choose a kind of offer</legend>
             {OFFERS.map((o, i) => (
-              <li key={o.title} className={`lh-reveal ${i % 2 ? "lg:mt-10" : ""}`}>
-                <div className="lh-card">
-                  <div className="lh-photo lh-drift aspect-[4/5]">
-                    <img src={o.src} width={720} height={900} loading="lazy" decoding="async" alt={o.alt} />
-                  </div>
-                  <h3 className="mt-5 text-xl font-extrabold tracking-tight text-ink">{o.title}</h3>
-                  <p className="mt-1 text-[15px] leading-relaxed text-ink-2">{o.body}</p>
-                </div>
-              </li>
+              <input key={o.title} type="radio" name="offer" id={`offer-${i}`} defaultChecked={i === 0} className="sr-only" />
             ))}
-          </ul>
+            <div className="lh-tabs grid grid-cols-2 gap-2 md:flex md:justify-center">
+              {OFFERS.map((o, i) => (
+                <label key={o.title} htmlFor={`offer-${i}`} className="flex min-h-12 cursor-pointer items-center justify-center rounded-full border-2 border-line-2 px-5 text-center text-[15px] font-bold text-ink transition-colors">
+                  {o.title}
+                </label>
+              ))}
+            </div>
+            <div className="lh-panels mt-6">
+              {OFFERS.map((o) => (
+                <div key={o.title} className="lh-panel overflow-hidden rounded-[2rem] bg-orange-soft md:h-[28rem] md:grid-cols-[1.2fr_0.8fr]">
+                  <div className="aspect-[4/3] md:aspect-auto md:h-full">
+                    <img className="h-full w-full object-cover" src={o.src} width={900} height={675} loading="lazy" decoding="async" alt={o.alt} />
+                  </div>
+                  <div className="flex flex-col items-start justify-center p-6 md:p-10">
+                    <h3 className="lh-title text-[clamp(28px,4vw,46px)]">{o.title}</h3>
+                    <p className="mt-4 text-[18px] leading-relaxed text-ink-2">{o.body}</p>
+                    <a href="#notify" className="mt-6 inline-flex h-14 w-full items-center justify-center rounded-xl bg-[#C2410C] px-8 text-base font-bold text-white md:w-auto">
+                      Join early access
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </fieldset>
         </div>
       </section>
 
       <section id="cook" className="scroll-mt-4 pb-16 md:pb-24">
         <div className={BOX}>
           <div className="rounded-[2rem] bg-ink px-6 py-10 text-cream md:px-12 md:py-14">
-            <div className="max-w-[36rem]">
-              <h2 className="lh-title !text-cream text-[clamp(26px,5.5vw,42px)]">Your kitchen. Your rules.</h2>
-              <p className="mt-3 text-[16px] leading-relaxed text-cream/80">
-                Love to cook? Run your own food business on Preppa: your menu, your prices, your packaging, your delivery.
-                Apply now to be one of the first kitchens. Every cook is reviewed before they go live.
-              </p>
+            <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+              <div>
+                <h2 className="lh-title !text-cream text-[clamp(32px,6vw,64px)]">Your kitchen. Your rules.</h2>
+                <p className="mt-4 text-[17px] leading-relaxed text-cream/80">
+                  Love to cook? Run your own food business on Preppa: your menu, your prices, your packaging, your delivery.
+                  Apply now to be one of the first kitchens. Every cook is reviewed before they go live.
+                </p>
+              </div>
+              <div className="lh-photo lh-drift aspect-[4/3]">
+                <img src="/home/stirring.jpg" width={1200} height={900} loading="lazy" decoding="async" alt="A man in an apron seasoning a pan at home" />
+              </div>
             </div>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-3 md:gap-5">
-              {KITCHEN.map((k) => (
-                <li key={k.src} className="lh-photo aspect-[4/3]">
-                  <img src={k.src} width={900} height={675} loading="lazy" decoding="async" alt={k.alt} />
-                </li>
-              ))}
-            </ul>
             <div className="mt-10 grid gap-8 md:grid-cols-2 md:gap-10">
               {[
                 { title: "What you get", items: COOK_GETS },
