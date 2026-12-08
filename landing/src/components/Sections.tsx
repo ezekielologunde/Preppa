@@ -55,9 +55,9 @@ export function Sections() {
 
       <section id="notify" className="scroll-mt-4 pb-16 md:pb-24">
         <div className={BOX}>
-          <h2 className="lh-title text-[clamp(26px,5.5vw,42px)]">Not in your area yet?</h2>
+          <h2 className="lh-title text-[clamp(26px,5.5vw,42px)]">Want Preppa near you?</h2>
           <p className="lh-sub mt-3 max-w-[34rem] text-[16px] leading-relaxed">
-            We open one neighborhood at a time. Leave your email and ZIP and we&rsquo;ll tell you when Preppa opens near you.
+            Join early access and we&rsquo;ll keep you posted as Preppa reaches your neighborhood.
           </p>
           <div className="mt-6">
             <WaitlistForm tone="light" cta="Notify me" />
