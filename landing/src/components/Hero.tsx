@@ -51,8 +51,8 @@ export function Hero() {
             </h1>
 
             <p className="lh-sub lh-rise mt-6 max-w-[34rem] text-[16px] md:text-[19px] leading-relaxed font-medium" style={{ animationDelay: "0.06s" }}>
-              Preppa is open for sign-up. Create your account and apply to cook, or get an email the
-              moment ordering opens near you.
+              Preppa is open for sign-up. Create your account and apply to cook, or join early access
+              with your email.
             </p>
 
             <div className="lh-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "0.12s" }}>
