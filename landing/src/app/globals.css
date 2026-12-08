@@ -231,3 +231,25 @@ button:focus-visible,
 @keyframes lhReveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes lhFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---- Food-service layer: slow, scroll-led motion. Without support or with reduced motion the page is simply still. ---- */
+.lh-card .lh-photo { transition: translate .5s var(--ease-out), box-shadow .5s var(--ease-out); }
+.lh-card:hover .lh-photo { translate: 0 -8px; box-shadow: 0 38px 76px rgba(150,60,20,.28); }
+/* clip, not hidden: a hidden box becomes its own scroller and the photo drift would never advance. */
+.lh-photo.lh-drift { overflow: clip; }
+.lh-plus { color: var(--orange-deep); transition: rotate .35s var(--ease-out); }
+.lh-faq[open] .lh-plus { rotate: 45deg; }
+.lh-faq { interpolate-size: allow-keywords; }
+.lh-faq::details-content { height: 0; overflow: clip; transition: height .4s var(--ease-out), content-visibility .4s allow-discrete; }
+.lh-faq[open]::details-content { height: auto; }
+@media (prefers-reduced-motion: reduce) { .lh-card .lh-photo, .lh-plus, .lh-faq::details-content { transition: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .lh-ribbon { animation: lhRibbon linear both; animation-timeline: view(); animation-range: cover; }
+    .lh-drift img { animation: lhDrift linear both; animation-timeline: view(); animation-range: cover; }
+    .lh-stamp { animation: lhStamp linear both; animation-timeline: scroll(root); animation-range: 0 1600px; }
+  }
+}
+@keyframes lhRibbon { from { transform: translateX(0); } to { transform: translateX(-30%); } }
+@keyframes lhDrift { from { transform: scale(1.14) translateY(-5%); } to { transform: scale(1.14) translateY(5%); } }
+@keyframes lhStamp { to { rotate: 320deg; } }

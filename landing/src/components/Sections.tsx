@@ -30,11 +30,22 @@ const COOK_NEEDS = [
 ] as const;
 
 // Stock photography: never give these a cook name, price or order button.
-const DISHES = [
-  { src: "/home/jollof.jpg", alt: "Jollof rice with grilled chicken and peppers" },
-  { src: "/home/spaghetti.jpg", alt: "A fork twirling spaghetti in tomato sauce" },
-  { src: "/home/tacos.jpg", alt: "Crisp birria tacos with lime" },
-  { src: "/home/stirring.jpg", alt: "A man in an apron seasoning a pan at home" },
+// The four kinds of offer exist in the shipped app.
+const OFFERS = [
+  { title: "Single meals", body: "One dish, made by one cook.", src: "/home/jollof.jpg", alt: "Jollof rice with grilled chicken and peppers" },
+  { title: "Weekly plans", body: "A cook’s food, week after week.", src: "/home/spaghetti.jpg", alt: "A fork twirling spaghetti in tomato sauce" },
+  { title: "Dining experiences", body: "A shared table, hosted by a cook.", src: "/home/table.jpg", alt: "Friends raising glasses over a shared dinner" },
+  { title: "Made to order", body: "Ask for something special and get a quote.", src: "/home/tacos.jpg", alt: "Crisp birria tacos with lime" },
+] as const;
+
+const RIBBON = ["Home cooked", "Made by neighbors", "Their recipes", "Their prices"] as const;
+
+const FAQS = [
+  { q: "Who cooks the food?", a: "Home cooks who run their own kitchens. Every cook is reviewed before they go live." },
+  { q: "Is it pickup or delivery?", a: "Each cook chooses pickup, delivery or both." },
+  { q: "Who sets the prices?", a: "The cooks do. Buyers also pay Preppa’s service fee." },
+  { q: "How do I start cooking on Preppa?", a: "Fill in the cook application. You will need a food-handler certificate number and any permits your area requires." },
+  { q: "Will Preppa come to my area?", a: "Join early access and we’ll keep you posted as Preppa reaches your neighborhood." },
 ] as const;
 
 const KITCHEN = [
@@ -47,6 +58,17 @@ const KITCHEN = [
 export function Sections() {
   return (
     <>
+      <div aria-hidden="true" className="overflow-x-clip bg-ink py-5 text-cream md:py-7">
+        <div className="lh-ribbon flex w-max items-center gap-8 whitespace-nowrap md:gap-12">
+          {[...RIBBON, ...RIBBON, ...RIBBON].map((word, i) => (
+            <span key={i} className="flex items-center gap-8 text-[clamp(26px,5vw,52px)] font-extrabold tracking-tight md:gap-12">
+              {word}
+              <span className="h-3 w-3 rounded-full bg-orange" />
+            </span>
+          ))}
+        </div>
+      </div>
+
       <section id="how" className="scroll-mt-4 py-16 md:py-24">
         <div className={BOX}>
           <h2 className="lh-title text-[clamp(28px,6vw,48px)]">How Preppa works</h2>
@@ -76,14 +98,26 @@ export function Sections() {
                 There is no central kitchen. Each cook runs their own: their recipes, their menu, their prices.
               </p>
             </div>
-            <div className="lh-photo aspect-[4/3]">
-              <img src="/home/table.jpg" width={1200} height={900} loading="lazy" decoding="async" alt="Friends raising glasses over a shared dinner" />
+            <div className="lh-photo lh-drift aspect-[4/3]">
+              <img src="/home/stirring.jpg" width={1200} height={900} loading="lazy" decoding="async" alt="A man in an apron seasoning a pan at home" />
             </div>
           </div>
-          <ul className="mt-10 grid grid-cols-2 gap-3 md:mt-14 md:grid-cols-4 md:gap-6">
-            {DISHES.map((d) => (
-              <li key={d.src} className="lh-photo aspect-[4/5]">
-                <img src={d.src} width={720} height={900} loading="lazy" decoding="async" alt={d.alt} />
+        </div>
+      </section>
+
+      <section id="offers" className="scroll-mt-4 pb-16 md:pb-24">
+        <div className={BOX}>
+          <h2 className="lh-title text-[clamp(28px,6vw,48px)]">What cooks can offer</h2>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            {OFFERS.map((o, i) => (
+              <li key={o.title} className={`lh-reveal ${i % 2 ? "lg:mt-10" : ""}`}>
+                <div className="lh-card">
+                  <div className="lh-photo lh-drift aspect-[4/5]">
+                    <img src={o.src} width={720} height={900} loading="lazy" decoding="async" alt={o.alt} />
+                  </div>
+                  <h3 className="mt-5 text-xl font-extrabold tracking-tight text-ink">{o.title}</h3>
+                  <p className="mt-1 text-[15px] leading-relaxed text-ink-2">{o.body}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -139,6 +173,23 @@ export function Sections() {
             >
               Start your application
             </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" className="scroll-mt-4 pb-16 md:pb-24">
+        <div className={`${BOX} grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-14`}>
+          <h2 className="lh-title text-[clamp(28px,6vw,48px)]">Good to know</h2>
+          <div className="space-y-3">
+            {FAQS.map((f) => (
+              <details key={f.q} name="faq" className="lh-faq lh-reveal rounded-2xl border border-line bg-card px-5">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-[17px] font-bold text-ink [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span aria-hidden="true" className="lh-plus shrink-0 text-2xl leading-none">+</span>
+                </summary>
+                <p className="pb-5 text-[16px] leading-relaxed text-ink-2">{f.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

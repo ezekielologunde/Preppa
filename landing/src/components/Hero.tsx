@@ -76,8 +76,17 @@ export function Hero() {
           </div>
 
           {/* Right — interactive photographic composition (parallax + float + Ken Burns) */}
-          <div className="lh-rise" style={{ animationDelay: "0.1s" }}>
+          <div className="lh-rise relative" style={{ animationDelay: "0.1s" }}>
             <HeroPhotos />
+            {/* Round kitchen stamp: turns as the page is scrolled. Decoration only. */}
+            <svg aria-hidden="true" viewBox="0 0 120 120" className="lh-stamp pointer-events-none absolute -left-3 -top-6 z-10 h-24 w-24 md:-left-10 md:-top-10 md:h-32 md:w-32">
+              <circle cx="60" cy="60" r="59" fill="#1E1208" />
+              <path id="stamp-ring" d="M60 16a44 44 0 1 1-0.1 0" fill="none" />
+              <text fill="#FFEDE4" fontSize="12.5" fontWeight="800">
+                <textPath href="#stamp-ring" textLength="272" lengthAdjust="spacing">Home cooked • by neighbors •</textPath>
+              </text>
+              <circle cx="60" cy="60" r="13" fill="#FF5A24" />
+            </svg>
           </div>
         </div>
       </div>
