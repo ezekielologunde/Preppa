@@ -9,7 +9,7 @@ const HELP_SHARE_IMAGE = { url: `${HELP_URL}/opengraph-image?v=1`, width: 1200, 
 
 export const SITE_TITLE = "Preppa | Meal Prep, Local Cooks and Food Experiences";
 export const SITE_DESCRIPTION =
-  "Preppa is a new way to order home-cooked meals from cooks in your neighborhood. We're launching soon, one neighborhood at a time. Leave your email to hear when we open near you.";
+  "Preppa is a new way to order home-cooked meals from cooks in your neighborhood. Join early access and bring Preppa to your neighborhood.";
 
 export const HELP_DESCRIPTION =
   "Guides for using Preppa, plus our Terms, Privacy Policy, and Cook Agreement.";
