@@ -4,7 +4,7 @@ import { helpMetadata } from "@/lib/seo";
 export const metadata: Metadata = helpMetadata("/legal/cook-agreement", "Cook Agreement — Preppa Help");
 
 // Reused verbatim from preppa-app/src/lib/cookAgreement.ts — keep these two files in sync.
-const COOK_AGREEMENT_VERSION = "2026-07-draft-2";
+const COOK_AGREEMENT_VERSION = "2026-12-draft-3";
 
 const CLAUSES = [
   {
@@ -21,7 +21,7 @@ const CLAUSES = [
   },
   {
     title: "Allergens & honesty",
-    body: "You will accurately describe your dishes and disclose common allergens on request. You will not misrepresent ingredients.",
+    body: "You will accurately describe your dishes, list their ingredients, and disclose every applicable major allergen when you list them, and keep that information current when a recipe changes. You will not misrepresent ingredients.",
   },
   {
     title: "Not a certification",
