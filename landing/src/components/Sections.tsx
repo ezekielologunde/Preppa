@@ -12,6 +12,21 @@ const STEPS = [
   { icon: "pin", title: "Pick up or get it delivered", body: "Pickup or delivery, depending on the cook." },
 ] as const;
 
+// Taken from the in-app cook application and payment code. Update here if either changes.
+const COOK_GETS = [
+  "Your own storefront and menu",
+  "You set the price and how many you can make",
+  "Sell single meals or weekly plans",
+  "Payouts to your bank through Stripe",
+] as const;
+
+const COOK_NEEDS = [
+  "A food-handler certificate number",
+  "Photos of your fridge and cooking area, to sell food from your kitchen",
+  "ID and bank check through Stripe before you go live",
+  "Any permits your area requires for home-cooked food",
+] as const;
+
 /** Below the hero: how it works, an invitation to cook, and the area notify form. */
 export function Sections() {
   return (
@@ -34,18 +49,42 @@ export function Sections() {
         </div>
       </section>
 
-      <section className="pb-16 md:pb-24">
+      <section id="cook" className="scroll-mt-4 pb-16 md:pb-24">
         <div className={BOX}>
-          <div className="rounded-[2rem] bg-ink px-6 py-10 text-cream md:flex md:items-center md:justify-between md:gap-10 md:px-12 md:py-14">
+          <div className="rounded-[2rem] bg-ink px-6 py-10 text-cream md:px-12 md:py-14">
             <div className="max-w-[36rem]">
               <h2 className="lh-title !text-cream text-[clamp(26px,5.5vw,42px)]">Love to cook? Sell on Preppa.</h2>
               <p className="mt-3 text-[16px] leading-relaxed text-cream/80">
-                Apply to open your kitchen. Every cook is reviewed before they go live.
+                Apply now to be one of the first kitchens. Every cook is reviewed before they go live.
               </p>
             </div>
+            <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-10">
+              {[
+                { title: "What you get", items: COOK_GETS },
+                { title: "What you’ll need", items: COOK_NEEDS },
+              ].map((list) => (
+                <div key={list.title}>
+                  <h3 className="text-[12px] font-bold uppercase tracking-[0.14em] text-cream/70">{list.title}</h3>
+                  <ul className="mt-4 space-y-3">
+                    {list.items.map((item) => (
+                      <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-cream">
+                        <span aria-hidden="true" className="lh-accent mt-0.5 shrink-0">
+                          <Icon name="check" size={18} />
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 max-w-[40rem] text-[14px] leading-relaxed text-cream/70">
+              Preppa&rsquo;s service fee is paid by the buyer. Card processing, 2.9% + 30&cent; of the order total,
+              comes out of your earnings.
+            </p>
             <a
               href={APP}
-              className="mt-6 inline-flex h-14 w-full items-center justify-center rounded-xl bg-orange px-8 text-base font-bold text-white transition-all hover:-translate-y-0.5 md:mt-0 md:w-auto md:shrink-0"
+              className="mt-6 inline-flex h-14 w-full items-center justify-center rounded-xl bg-orange px-8 text-base font-bold text-white transition-all hover:-translate-y-0.5 md:w-auto"
             >
               Apply to cook
             </a>
