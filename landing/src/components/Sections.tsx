@@ -16,15 +16,16 @@ const STEPS = [
 const COOK_GETS = [
   "Build your own menu and set your prices",
   "Choose pickup, delivery or both",
-  "Pack and deliver your way, and price that work in",
-  "Offer single meals, weekly plans, experiences and custom quotes",
+  "Pack and deliver your way",
+  "Include packaging and delivery costs in your prices",
+  "Offer single meals, weekly plans, dining experiences and made-to-order requests",
   "Payouts to your bank through Stripe",
 ] as const;
 
 const COOK_NEEDS = [
   "A food-handler certificate number",
   "Photos of your fridge and cooking area, to sell food from your kitchen",
-  "ID and bank check through Stripe before you go live",
+  "ID and bank check with Stripe, our payment partner, before you go live",
   "Any permits your area requires for home-cooked food",
 ] as const;
 
@@ -46,7 +47,26 @@ const KITCHEN = [
 export function Sections() {
   return (
     <>
-      <section id="story" className="scroll-mt-4 pt-16 md:pt-24">
+      <section id="how" className="scroll-mt-4 py-16 md:py-24">
+        <div className={BOX}>
+          <h2 className="lh-title text-[clamp(28px,6vw,48px)]">How Preppa works</h2>
+          <div aria-hidden="true" className="lh-fill mt-8 hidden h-1 rounded-full bg-orange md:block" />
+          <ol className="mt-10 grid gap-4 md:mt-6 md:grid-cols-3 md:gap-6">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="lh-reveal rounded-3xl border border-line bg-card p-6" style={{ animationRange: `entry ${i * 15}% entry ${60 + i * 20}%` }}>
+                <span className="lh-accent inline-flex h-11 w-11 items-center justify-center rounded-full bg-orange-soft">
+                  <Icon name={s.icon} size={22} />
+                </span>
+                <p className="mt-4 text-sm font-bold uppercase tracking-[0.14em] text-ink-soft">Step {i + 1}</p>
+                <h3 className="mt-1 text-xl font-extrabold tracking-tight text-ink">{s.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="story" className="scroll-mt-4 pb-16 md:pb-24">
         <div className={BOX}>
           <div className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
             <div>
@@ -67,24 +87,6 @@ export function Sections() {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      <section id="how" className="scroll-mt-4 py-16 md:py-24">
-        <div className={BOX}>
-          <h2 className="lh-title text-[clamp(28px,6vw,48px)]">How Preppa works</h2>
-          <ol className="mt-10 grid gap-4 md:grid-cols-3 md:gap-6">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="rounded-3xl border border-line bg-card p-6">
-                <span className="lh-accent inline-flex h-11 w-11 items-center justify-center rounded-full bg-orange-soft">
-                  <Icon name={s.icon} size={22} />
-                </span>
-                <p className="mt-4 text-[12px] font-bold uppercase tracking-[0.14em] text-ink-soft">Step {i + 1}</p>
-                <h3 className="mt-1 text-xl font-extrabold tracking-tight text-ink">{s.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{s.body}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
@@ -110,8 +112,8 @@ export function Sections() {
                 { title: "What you get", items: COOK_GETS },
                 { title: "What you’ll need", items: COOK_NEEDS },
               ].map((list) => (
-                <div key={list.title}>
-                  <h3 className="text-[12px] font-bold uppercase tracking-[0.14em] text-cream/70">{list.title}</h3>
+                <div key={list.title} className="lh-reveal">
+                  <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-cream/80">{list.title}</h3>
                   <ul className="mt-4 space-y-3">
                     {list.items.map((item) => (
                       <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-cream">
@@ -125,15 +127,17 @@ export function Sections() {
                 </div>
               ))}
             </div>
-            <p className="mt-8 max-w-[40rem] text-[14px] leading-relaxed text-cream/70">
-              Preppa&rsquo;s service fee is paid by the buyer. Card processing, 2.9% + 30&cent; of the order total,
-              comes out of your earnings.
-            </p>
+            <div className="mt-10 max-w-[65ch] border-t border-cream/20 pt-6">
+              <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-cream/80">What it costs</h3>
+              <p className="mt-3 text-[16px] leading-relaxed text-cream">
+                Buyers pay Preppa&rsquo;s service fee. You pay card processing: 2.9% + 30&cent; of each order total.
+              </p>
+            </div>
             <a
-              href={APP}
-              className="mt-6 inline-flex h-14 w-full items-center justify-center rounded-xl bg-orange px-8 text-base font-bold text-white transition-all hover:-translate-y-0.5 md:w-auto"
+              href={`${APP}/apply`}
+              className="mt-6 inline-flex h-14 w-full items-center justify-center rounded-xl bg-[#C2410C] px-8 text-base font-bold text-white transition-all hover:-translate-y-0.5 md:w-auto"
             >
-              Apply to cook
+              Start your application
             </a>
           </div>
         </div>
@@ -146,7 +150,7 @@ export function Sections() {
             Join early access and we&rsquo;ll keep you posted as Preppa reaches your neighborhood.
           </p>
           <div className="mt-6">
-            <WaitlistForm tone="light" cta="Notify me" />
+            <WaitlistForm tone="light" cta="Join early access" />
           </div>
         </div>
       </section>
